@@ -19,6 +19,11 @@ const tools = [
 ];
 
 const guides = [
+  { href: "/journal/one-batch-dashi-risotto-miso-soup", title: "One batch of dashi, two dinners", detail: "Portion kombu and bonito stock for risotto and miso soup." },
+  { href: "/journal/how-to-choose-gochujang-for-glazes", title: "Choose gochujang for a glaze", detail: "Compare paste and sauce, read the heat label and adjust consistency." },
+  { href: "/journal/which-rice-cakes-to-buy-for-tteokbokki", title: "Find the right rice cakes for tteokbokki", detail: "Compare cylinders and soup slices, then choose a storage format." },
+  { href: "/journal/small-kitchen-frying-setup-for-karaage-and-katsu", title: "Set up for karaage and katsu", detail: "Match the pan and thermometer to the recipe and make room for a draining tray." },
+  { href: "/journal/do-you-need-a-rectangular-tamagoyaki-pan", title: "See if a tamagoyaki pan fits", detail: "Compare a round skillet with a rectangular pan for your stove and egg batch." },
   { href: "/journal/chef-knife-board-fit-checklist", title: "Find a chef’s knife that fits your board", detail: "Compare blade lengths using the board and prep space you already have." },
   { href: "/journal/gochujang-shopping-list-for-two-dinners", title: "Shop for two gochujang dinners", detail: "Use the same paste for kimchi quesadillas and short-rib tacos." },
   { href: "/journal/cooking-thermometer-for-frying-and-roasting", title: "Choose a thermometer for how you cook", detail: "Compare instant-read, frying and leave-in thermometers by task." },
@@ -44,6 +49,7 @@ export default function ToolsPage() {
           <h2 id="kitchen-guides" className="font-display text-2xl text-ink mb-5">
             Kitchen buying guides
           </h2>
+          <p className="font-body text-sm text-ink/70 mb-5">Some guides contain paid links.</p>
           <ul className="grid gap-5 md:grid-cols-3">
             {guides.map((guide) => (
               <li key={guide.href} className="border border-hairline p-5">

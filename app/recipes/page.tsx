@@ -61,6 +61,12 @@ export default function RecipesPage() {
               </ul>
             </div>
           ) : null}
+          <p className="font-body text-base text-ink/70 mb-8">
+            Shopping for a recipe?{" "}
+            <Link href="/tools#kitchen-guides" className="underline underline-offset-4 hover:text-vermillion">
+              Find the right ingredients and equipment
+            </Link>.
+          </p>
           <FadeRise>
             <ul className="divide-y divide-hairline">
               {recipes.map((recipe) => (
