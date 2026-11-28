@@ -85,6 +85,14 @@ export default function InstagramPage() {
         </Container>
       </section>
 
+      <section aria-label="Kitchen shopping guides" className="border-y border-hairline bg-paper py-6">
+        <Container>
+          <Link href="/shop#shop-by-what-you-cook" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+            Find pantry ingredients, knives and cookbooks
+          </Link>
+        </Container>
+      </section>
+
       {/* ── What's in the pack ───────────────────────────────────────── */}
       <section className="bg-paper py-16 md:py-20">
         <Container>

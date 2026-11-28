@@ -241,6 +241,34 @@ export default function ShopPage() {
         alt="The Borderless Kitchen pantry — key ingredients from Japanese and Italian cooking traditions."
       />
 
+      <section id="shop-by-what-you-cook" aria-labelledby="shop-by-what-you-cook-title" className="scroll-mt-24 border-y border-hairline bg-paper py-9">
+        <Container>
+          <h2 id="shop-by-what-you-cook-title" className="font-display text-display-3 text-ink">
+            Shop for what you cook
+          </h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            <li className="border border-hairline p-5">
+              <Link href="/journal/best-japanese-knives-for-home-cooks" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+                Choose a chef&rsquo;s knife
+              </Link>
+              <p className="mt-2 font-body text-ink/75">Compare blade length and handle shape against the board and prep space you already have.</p>
+            </li>
+            <li className="border border-hairline p-5">
+              <Link href="/journal/which-rice-cakes-to-buy-for-tteokbokki" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+                Shop once for three rice-cake dinners
+              </Link>
+              <p className="mt-2 font-body text-ink/75">Pick a rice-cake shape and take the free shopping card to the grocery store.</p>
+            </li>
+            <li className="border border-hairline p-5">
+              <Link href="/seoul-meets-mexico-city" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+                Give a cookbook
+              </Link>
+              <p className="mt-2 font-body text-ink/75">See six dishes from Seoul Meets Mexico City before choosing a format.</p>
+            </li>
+          </ul>
+          <p className="mt-5 font-body text-sm text-ink/70">Some guides include paid links. Check the seller for current pricing and availability.</p>
+        </Container>
+      </section>
       <PdfCookbooks placement="shop" />
       <section className="py-16 md:py-24">
         <Container>

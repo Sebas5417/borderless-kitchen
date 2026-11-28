@@ -60,6 +60,13 @@ export default function HomePage() {
           </Link>
         </Container>
       </section>
+      <section aria-label="Kitchen shopping guides" className="border-y border-hairline bg-paper py-6">
+        <Container>
+          <Link href="/shop#shop-by-what-you-cook" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+            Shop for what you cook
+          </Link>
+        </Container>
+      </section>
       <AvailableBooks />
       <PdfCookbooks placement="home" />
 
