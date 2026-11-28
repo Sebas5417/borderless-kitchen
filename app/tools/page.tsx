@@ -36,6 +36,12 @@ export default function ToolsPage() {
         <p className="font-ui text-eyebrow uppercase text-ink/50 mb-5">Free kitchen planning tools</p>
         <h1 className="font-display text-display-1 text-ink max-w-4xl mb-6">A little planning before another purchase.</h1>
         <p className="font-body text-lg text-ink/70 max-w-prose mb-12">Choose the question you need to answer. These tools work without an email address or a purchase.</p>
+        <p className="mb-8 font-body text-base text-ink/70">
+          Have kimchi, miso, gochujang or doenjang?{" "}
+          <Link href="/pantry-match" className="underline underline-offset-4 hover:text-vermillion">
+            Find dinner ideas for the jar you have
+          </Link>.
+        </p>
         <div className="grid gap-6 md:grid-cols-3">
           {tools.map((tool) => (
             <article key={tool.id} className="border border-hairline p-6 flex flex-col">

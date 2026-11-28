@@ -65,6 +65,9 @@ export default function RecipesPage() {
             Shopping for a recipe?{" "}
             <Link href="/tools#kitchen-guides" className="underline underline-offset-4 hover:text-vermillion">
               Find the right ingredients and equipment
+            </Link>.{" "}
+            <Link href="/pantry-match" className="underline underline-offset-4 hover:text-vermillion">
+              Find recipes for an ingredient you already have
             </Link>.
           </p>
           <FadeRise>

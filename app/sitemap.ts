@@ -93,6 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/recipes`, lastModified: newestRecipe, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/shop`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/tools`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/pantry-match`, changeFrequency: "monthly", priority: 0.7 },
     // No lastModified: the page is a hand-written list of products, so nothing in the
     // content implies a date and stamping today's would be the fake-lastmod problem again.
     { url: `${siteUrl}/printables`, changeFrequency: "monthly", priority: 0.7 },
