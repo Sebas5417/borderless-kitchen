@@ -260,10 +260,10 @@ export default function ShopPage() {
               <p className="mt-2 font-body text-ink/75">Pick a rice-cake shape and take the free shopping card to the grocery store.</p>
             </li>
             <li className="border border-hairline p-5">
-              <Link href="/seoul-meets-mexico-city" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+              <Link href="/journal/cookbook-christmas-gift-ideas" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
                 Give a cookbook
               </Link>
-              <p className="mt-2 font-body text-ink/75">See six dishes from Seoul Meets Mexico City before choosing a format.</p>
+              <p className="mt-2 font-body text-ink/75">Choose by the first dinner they would cook and try a sample recipe before buying.</p>
             </li>
           </ul>
           <p className="mt-5 font-body text-sm text-ink/70">Some guides include paid links. Check the seller for current pricing and availability.</p>
