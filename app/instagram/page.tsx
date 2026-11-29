@@ -57,8 +57,17 @@ export default function InstagramPage() {
               Welcome from Instagram
             </p>
             <h1 className="font-display text-display-1 text-paper leading-tight max-w-3xl">
-              Here&rsquo;s the recipe pack.
+              Crispy kimchi quesadillas for two
             </h1>
+            <p className="font-body text-lg text-paper/75 mt-4 max-w-prose">
+              Make the skillet quesadillas from the Reel, with a doenjang dip on the side.
+            </p>
+            <Link href="/kimchi-night" className="inline-flex mt-6 rounded bg-paper px-6 py-3 font-ui font-semibold text-charcoal-deep underline underline-offset-4">
+              Get the free kimchi dinner card
+            </Link>
+            <h2 className="font-display text-display-2 text-paper mt-16 leading-tight max-w-3xl">
+              Here&rsquo;s the recipe pack.
+            </h2>
             <p className="font-body text-lg text-paper/75 mt-6 max-w-prose leading-relaxed">
               Three full recipes from the Borderless Kitchen series — ingredients,
               method, the ratios that actually matter. No paywall, no upsell page
