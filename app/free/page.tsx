@@ -6,6 +6,7 @@ import { GUMROAD_MATRIX_URL } from "@/lib/gumroad";
 import { Container } from "@/components/layout/Container";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { FadeRise } from "@/components/motion/FadeRise";
+import { AmazonCTA } from "@/components/cta/AmazonCTA";
 
 export const metadata: Metadata = {
   title: "Free Recipes + Flavor Pairing Chart",
@@ -50,22 +51,54 @@ export default function FreePage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-ink text-paper py-20 md:py-32">
+      <section className="bg-ink text-paper py-14 md:py-24">
         <Container>
           <FadeRise>
-            <p className="font-ui text-eyebrow uppercase text-paper/40 mb-6">
-              Free from Borderless Kitchen
-            </p>
             <h1 className="font-display text-display-1 text-paper leading-tight max-w-3xl mb-6">
-              The recipes. The chart. The logic behind it all.
+              Free fusion recipes
             </h1>
-            <p className="font-body text-xl text-paper/70 max-w-2xl leading-relaxed">
+            <nav id="featured-recipes" aria-labelledby="featured-recipes-heading" className="mt-6 max-w-2xl scroll-mt-32">
+              <h2 id="featured-recipes-heading" className="font-display text-2xl text-paper">
+                Which would you cook first?
+              </h2>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                <li>
+                  <Link
+                    href="/recipes/kimchi-quesadilla"
+                    className="flex min-h-12 items-center rounded border border-paper/40 px-4 py-3 font-ui font-semibold text-paper transition-colors hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+                  >
+                    Crispy Kimchi Quesadilla
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/recipes/matcha-tiramisu"
+                    className="flex min-h-12 items-center rounded border border-paper/40 px-4 py-3 font-ui font-semibold text-paper transition-colors hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+                  >
+                    Matcha Tiramisu
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+            <p className="mt-8 font-body text-xl text-paper/70 max-w-2xl leading-relaxed">
               {FREE_RECIPES.length} cross-cultural recipes — free, no account needed. Plus the
               Flavor Pairing Matrix: the Italian{" "}
               <span className="text-vermillion">×</span> Japanese ingredient
               chart that explains why every swap in{" "}
-              <em>Tokyo Meets Tuscany</em> works.{" "}<Link href="https://www.amazon.com/dp/B0GY8H2TCQ?tag=borderlesskitchen-20" target="_blank" rel="noopener noreferrer sponsored" className="block w-fit mt-6 font-ui text-eyebrow uppercase text-paper bg-vermillion px-8 py-4 hover:bg-paper hover:text-ink transition-colors duration-300">Get Tokyo Meets Tuscany on Amazon →</Link>
+              <em>Tokyo Meets Tuscany</em> works.
             </p>
+            <div className="mt-8">
+              <AmazonCTA
+                href="https://www.amazon.com/dp/B0GY8H2TCQ?tag=borderlesskitchen-20"
+                label="Get Tokyo Meets Tuscany on Amazon"
+                placement="free-recipe-hero"
+                className="!border-paper !text-paper hover:!text-paper"
+                hideDisclosure
+              />
+              <p className="mt-3 font-ui text-xs leading-relaxed text-paper/75">
+                As an Amazon Associate we earn from qualifying purchases.
+              </p>
+            </div>
           </FadeRise>
         </Container>
       </section>
@@ -256,17 +289,12 @@ export default function FreePage() {
                 </p>
               </div>
               <div className="shrink-0">
-                <Link
+                <AmazonCTA
                   href={TMT_AMAZON}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="inline-block font-ui text-eyebrow uppercase text-paper bg-ink px-10 py-5 hover:bg-vermillion transition-colors duration-300"
-                >
-                  Tokyo Meets Tuscany on Amazon →
-                </Link>
-                <p className="font-ui text-eyebrow uppercase text-ink/30 mt-3 text-xs">
-                  Paperback $19.99 · Kindle $9.99
-                </p>
+                  label="Tokyo Meets Tuscany on Amazon"
+                  placement="free-recipe-footer"
+                  className="!inline-flex !border-transparent bg-ink px-8 py-4 !text-paper hover:bg-vermillion"
+                />
               </div>
             </div>
           </FadeRise>
