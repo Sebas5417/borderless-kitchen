@@ -1,3 +1,4 @@
+import { PdfOfferLink } from "@/components/cta/PdfOfferLink";
 import { BookBuyingPanel } from "@/components/cta/BookBuyingPanel";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -148,6 +149,19 @@ export default function SeoulMeetsMexicoCityPage() {
               <div className="mt-8">
                 <AmazonCTA href={SMMC_AMAZON} label="Buy Seoul Meets Mexico City on Amazon →" />
                 <p className="font-body text-sm text-ink/50 mt-2">Paperback and Kindle, both available now.</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-body text-sm text-ink">
+                  <Link href="/free/seoul-meets-mexico-city" className="underline underline-offset-4 hover:text-vermillion">
+                    Try three recipes with the free PDF sampler
+                  </Link>
+                  <PdfOfferLink
+                    href="https://facelesschannel.gumroad.com/l/dqnqe?utm_source=borderlesskitchenseries&utm_medium=referral&utm_campaign=smmc_sampler_2026&utm_content=book_digital_edition"
+                    productId="smmc-illustrated-pdf"
+                    placement="seoul-book-digital-edition"
+                    className="underline underline-offset-4 hover:text-vermillion"
+                  >
+                    See the illustrated PDF on Gumroad
+                  </PdfOfferLink>
+                </div>
               </div>
             </div>
             <Image src="/images/smmc-cover-current.png" alt="Seoul Meets Mexico City cookbook cover" width={602} height={785} sizes="(min-width: 768px) 280px, 70vw" priority className="w-full max-w-[280px] mx-auto h-auto" />

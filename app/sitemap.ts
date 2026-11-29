@@ -98,6 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // content implies a date and stamping today's would be the fake-lastmod problem again.
     { url: `${siteUrl}/printables`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/free`, lastModified: newestRecipe, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${siteUrl}/free/seoul-meets-mexico-city`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/mini-course`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/30-day-challenge`, changeFrequency: "monthly", priority: 0.7 },
     ...[1, 2, 3, 4, 5].map((day) => ({ url: `${siteUrl}/mini-course/day-${day}`, changeFrequency: "yearly" as const, priority: 0.4 })),
