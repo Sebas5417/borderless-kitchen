@@ -15,7 +15,7 @@ export const PDF_COOKBOOKS = [
     "preview": "/samples/korean-mexican-fusion-preview-2026-11-03-v1.pdf",
     "contentsImage": "/images/samples/korean-mexican-fusion-contents-2026-11-03-v1.webp",
     "title": "Korean-Mexican Fusion: 20 Weeknight Recipes",
-    "price": "$6.99",
+    "price": "$3.99",
     "pages": 39,
     "summary": "A 39-page PDF with 20 Korean-Mexican recipes, pantry guidance, and menu-planning notes.",
     "cover": "/images/short-korean-mexican-fusion.png",
