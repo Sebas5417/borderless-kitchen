@@ -1,3 +1,4 @@
+import { BirriaBookLink } from "@/components/cta/BirriaCampaignLinks";
 import { BookBuyingPanel } from "@/components/cta/BookBuyingPanel";
 import { cookbookForCuisine, FEATURED_RECIPE_OFFERS } from "@/lib/cookbookOffers";
 import { PDF_COOKBOOKS } from "@/lib/pdfCookbooks";
@@ -75,6 +76,8 @@ export default async function RecipePage({
   if (!recipe) notFound();
   const matchedBook = cookbookForCuisine(recipe.cuisine);
   const pdfCookbook = PDF_COOKBOOKS.find((book) => book.id === recipe.bookSlug);
+
+  const CookbookLink = recipe.slug === "birria-ramen" ? BirriaBookLink : Link;
 
   const recipeSchema = {
     "@context": "https://schema.org",
@@ -209,12 +212,12 @@ export default async function RecipePage({
           {pdfCookbook ? (
             <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
               <p className="font-display italic text-display-3 text-ink/70 mb-6 leading-tight">{pdfCookbook.title}</p>
-              <Link
+              <CookbookLink
                 href={`/books/${pdfCookbook.id}`}
                 className="font-body text-base text-ink underline underline-offset-4 hover:text-vermillion"
               >
                 View the PDF cookbook and free preview
-              </Link>
+              </CookbookLink>
             </div>
           ) : FEATURED_RECIPE_OFFERS.has(recipe.slug) ? <div className="mt-12"><BookBuyingPanel bookId={matchedBook.id} recipeContext /></div> : (
             <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">

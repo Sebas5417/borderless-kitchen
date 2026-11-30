@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
+import { BirriaCheckoutLink } from "@/components/cta/BirriaCampaignLinks";
 import { PdfOfferLink } from "@/components/cta/PdfOfferLink";
 import { PDF_COOKBOOKS, cookbookUrl } from "@/lib/pdfCookbooks";
 import { PDF_DETAILS } from "@/lib/pdfCookbookDetails";
@@ -20,6 +21,7 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const book = PDF_COOKBOOKS.find(b => b.id === slug);
   if (!book) notFound();
+  const CheckoutLink = book.id === "korean-mexican-fusion" ? BirriaCheckoutLink : PdfOfferLink;
   const detail = PDF_DETAILS[book.id];
   const schema = { "@context": "https://schema.org", "@type": ["Book", "Product"], "@id": `${SITE}/books/${book.id}#book`, name: book.title, description: book.summary, image: `${SITE}${book.cover}`, url: `${SITE}/books/${book.id}`, sku: book.id, author: { "@type": "Person", name: "Sebastian Dri", url: `${SITE}/about` }, bookFormat: "https://schema.org/EBook", numberOfPages: book.pages, inLanguage: "en", offers: { "@type": "Offer", url: book.href, priceCurrency: "USD", price: book.price.slice(1), seller: { "@type": "Person", name: "Sebastian Dri" } } };
   return <>
@@ -34,7 +36,7 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
           <p className="font-body text-lg mt-5 text-ink/80">{book.summary}</p>
           <p className="font-ui mt-5">{book.price} USD ? {book.pages} pages ? English ? Digital PDF</p>
           <p className="font-body text-sm mt-3 text-ink/70">This is a digital download. No printed book is shipped. Confirm the current price and any applicable tax at checkout on Gumroad.</p>
-          <PdfOfferLink href={cookbookUrl(book.href, "product-page", book.id)} productId={book.id} placement="product-page-primary" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 px-6 py-4 bg-ink text-paper font-ui hover:bg-vermillion">Get the PDF on Gumroad</PdfOfferLink>
+          <CheckoutLink href={cookbookUrl(book.href, "product-page", book.id)} productId={book.id} placement="product-page-primary" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 px-6 py-4 bg-ink text-paper font-ui hover:bg-vermillion">Get the PDF on Gumroad</CheckoutLink>
           <PdfOfferLink href={book.preview} productId={book.id} placement="product-page" preview target="_blank" rel="noopener noreferrer" className="block mt-5 underline underline-offset-4 font-body">Read the free cover and contents preview</PdfOfferLink>
         </div>
       </div>
