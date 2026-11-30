@@ -30,7 +30,9 @@ export function PdfCookbooks({ placement, topic }: { placement: string; topic?: 
               <div>
                 <h3 className="font-display text-xl sm:text-2xl leading-tight"><Link href={`/books/${book.id}`} className="hover:text-vermillion">{book.title}</Link></h3>
                 <p className="font-ui text-sm text-vermillion mt-3">{book.price} · {book.pages} pages · PDF</p>
-                <p className="font-body text-base text-ink/70 mt-3">{book.summary}</p>
+                <p className="font-body text-base text-ink/70 mt-3">{placement === "journal-best-korean-cookbooks-for-home-cooks" && book.id === "korean-home-cooking"
+                  ? "Choose Korean Home Cooking: 20 Essential Dishes if you want a focused starting point: a 45-page PDF with 20 recipes, pantry guidance, techniques, and meal-building notes. If you want a broader reference to explore the Korean repertoire over time, choose The Korean Cookbook."
+                  : book.summary}</p>
                 <p className="font-body text-sm text-ink/65 mt-3">Digital PDF download. No physical book is shipped.</p><Link href={`/books/${book.id}`} className="inline-block mt-3 font-body text-sm underline underline-offset-4">See what is inside this guide</Link>
                 <details className="mt-4 font-body text-sm text-ink/80">
                   <summary className="cursor-pointer underline underline-offset-4">See a contents-page preview</summary>
