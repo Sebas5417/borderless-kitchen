@@ -44,6 +44,11 @@ export default function PrivacyPage() {
               .
             </p>
             <p>
+              On five buying guides, we also use self-hosted Umami to count page views
+              and clicks on affiliate and book links. These reports include the guide,
+              referring page, and link placement.
+            </p>
+            <p>
               If you submitted your email and want it removed, email{" "}
               <a
                 href="mailto:hello@borderlesskitchenseries.com"

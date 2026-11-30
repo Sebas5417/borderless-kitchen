@@ -1,3 +1,4 @@
+import { GuidePageviews } from "@/components/analytics/GuidePageviews";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
@@ -139,6 +140,7 @@ gtag('config', 'G-0CL174TRRL');`}
         <SiteHeader />
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <SiteFooter />
+        <GuidePageviews />
         <Analytics />
       </body>
     </html>

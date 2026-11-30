@@ -1,5 +1,7 @@
 "use client";
 
+import { trackGuideVisit } from "@/lib/guideAnalytics";
+
 type Props = {
   href: string;
   label?: string;
@@ -30,12 +32,13 @@ export function AmazonCTA({
 }: Props) {
   function trackBookClick() {
     const bookId = href.match(/\/dp\/([A-Z0-9]+)/i)?.[1];
-    (window as WindowWithGtag).gtag?.("event", "amazon_book_click", {
+    const parameters = {
       ...(bookId ? { book_id: bookId } : {}),
       page_path: window.location.pathname,
       source_placement: placement,
-      link_url: href,
-    });
+    };
+    (window as WindowWithGtag).gtag?.("event", "amazon_book_click", { ...parameters, link_url: href });
+    trackGuideVisit("amazon_book_click", parameters);
   }
 
   return (
