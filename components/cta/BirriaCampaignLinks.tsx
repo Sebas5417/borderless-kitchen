@@ -11,13 +11,15 @@ const referral = "birria_ramen";
 function bookHref(href: string, query: URLSearchParams) {
   const params = new URLSearchParams({ via: referral });
   const variant = query.get("utm_content") ?? "";
-  if (
-    query.get("utm_source")?.toLowerCase() === "pinterest" &&
-    ["organic", "organic_social"].includes(query.get("utm_medium")?.toLowerCase() ?? "") &&
-    query.get("utm_campaign") === "birria_ramen_recipe" &&
-    recipes.includes(variant)
-  ) {
-    params.set("pin", variant);
+  const campaign = query.get("utm_campaign");
+  const fromPinterest = query.get("utm_source")?.toLowerCase() === "pinterest";
+  const medium = query.get("utm_medium")?.toLowerCase();
+  if (fromPinterest && (medium === "organic" || medium === "organic_social")) {
+    if (campaign === "recipe-queue-oct2026" && variant === "birria-ramen") {
+      params.set("pin", "original");
+    } else if (campaign === "birria_ramen_recipe" && recipes.includes(variant)) {
+      params.set("pin", variant);
+    }
   }
   return `${href}?${params}`;
 }
@@ -26,7 +28,7 @@ function checkoutHref(href: string, query: URLSearchParams) {
   if (query.get("via") !== referral) return href;
   const url = new URL(href);
   const variant = query.get("pin") ?? "";
-  if (recipes.includes(variant)) {
+  if (variant === "original" || recipes.includes(variant)) {
     url.searchParams.set("utm_source", "pinterest");
     url.searchParams.set("utm_medium", "organic_social");
     url.searchParams.set("utm_campaign", `birria_recipe_${variant}`);
