@@ -1,5 +1,7 @@
 "use client";
 
+import { trackGuideVisit } from "@/lib/guideAnalytics";
+
 import type { AnchorHTMLAttributes, MouseEvent } from "react";
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -35,6 +37,7 @@ export function AffiliateLink({
       if (asin) parameters.affiliate_product_asin = asin.toUpperCase();
     }
     (window as WindowWithGtag).gtag?.("event", "affiliate_click", parameters);
+    trackGuideVisit("affiliate_click", parameters);
   }
 
   return (
