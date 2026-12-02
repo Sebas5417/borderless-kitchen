@@ -1,3 +1,4 @@
+import { FeaturedWeeknightRecipes } from "@/components/editorial/FeaturedWeeknightRecipes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { allFreeRecipes } from "contentlayer/generated";
@@ -114,11 +115,7 @@ export default function FreePage() {
               Full recipes, no paywall. Each one demonstrates a core principle
               from the book.
             </p>
-            <p className="mb-7 font-body text-lg text-ink">
-              <Link href="/free/seoul-meets-mexico-city" className="underline underline-offset-4 hover:text-vermillion">
-                Download the free Seoul Meets Mexico City cookbook sampler
-              </Link>
-            </p>
+            <FeaturedWeeknightRecipes />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-hairline">
               {FREE_RECIPES.map((recipe) => (
                 <Link

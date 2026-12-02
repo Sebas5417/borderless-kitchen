@@ -1,3 +1,4 @@
+import { FeaturedWeeknightRecipes } from "@/components/editorial/FeaturedWeeknightRecipes";
 import { CookbookGuideLinks } from "@/components/editorial/CookbookGuideLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,6 +71,7 @@ export default function RecipesPage() {
               Find recipes for an ingredient you already have
             </Link>.
           </p>
+          <FeaturedWeeknightRecipes />
           <FadeRise>
             <ul className="divide-y divide-hairline">
               {recipes.map((recipe) => (
