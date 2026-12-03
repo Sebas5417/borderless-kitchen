@@ -19,6 +19,7 @@ const tools = [
 ];
 
 const guides = [
+  { href: "/journal/pasta-fresh-dried-and-the-science-of-al-dente", title: "Make fresh pasta by hand", detail: "Use a basic flour-and-egg dough, then roll and cut it by hand." },
   { href: "/journal/one-batch-dashi-risotto-miso-soup", title: "One batch of dashi, two dinners", detail: "Portion kombu and bonito stock for risotto and miso soup." },
   { href: "/journal/how-to-choose-gochujang-for-glazes", title: "Choose gochujang for a glaze", detail: "Compare paste and sauce, read the heat label and adjust consistency." },
   { href: "/journal/which-rice-cakes-to-buy-for-tteokbokki", title: "Find the right rice cakes for tteokbokki", detail: "Compare cylinders and soup slices, then choose a storage format." },
