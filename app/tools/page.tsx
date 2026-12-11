@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PdfOfferLink } from "@/components/cta/PdfOfferLink";
 import { Container } from "@/components/layout/Container";
 
 export const metadata: Metadata = {
@@ -52,6 +53,25 @@ export default function ToolsPage() {
             </article>
           ))}
         </div>
+        <section id="container-shopping-kit" aria-labelledby="container-shopping-kit-title" className="mt-10 scroll-mt-8 border border-hairline p-6 md:p-8">
+          <h2 id="container-shopping-kit-title" className="mb-3 font-display text-2xl text-ink">
+            Will that container set work in your kitchen?
+          </h2>
+          <p className="mb-4 max-w-prose font-body text-base text-ink/70">
+            Measure your cupboard and lunch bag, count how many containers you need, and compare sets by cost per container you’ll use.
+          </p>
+          <PdfOfferLink
+            href="/downloads/container-shopping-kit-2026-12-11-v1.pdf"
+            download="borderless-kitchen-container-shopping-kit.pdf"
+            productId="container-shopping-kit"
+            placement="tools-container-shopping-kit"
+            preview
+            className="inline-flex min-h-[44px] items-center bg-ink px-5 py-3 font-ui text-sm font-semibold text-paper transition-colors hover:bg-vermillion focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          >
+            Download the Container Shopping Kit (PDF)
+          </PdfOfferLink>
+          <p className="mt-3 font-body text-sm text-ink/70">Free PDF · 3 US Letter pages</p>
+        </section>
         <section aria-labelledby="kitchen-guides" className="mt-10 border-t border-hairline pt-8">
           <h2 id="kitchen-guides" className="font-display text-2xl text-ink mb-5">
             Kitchen buying guides
