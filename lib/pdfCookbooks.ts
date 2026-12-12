@@ -4,7 +4,7 @@ export const PDF_COOKBOOKS = [
     "preview": "/samples/korean-home-cooking-preview-2026-11-03-v1.pdf",
     "contentsImage": "/images/samples/korean-home-cooking-contents-2026-11-03-v1.webp",
     "title": "Korean Home Cooking: 20 Essential Dishes",
-    "price": "$7.99",
+    "price": "$4.99",
     "pages": 45,
     "summary": "A 45-page PDF cookbook with 20 recipes, pantry guidance, techniques, and meal-building notes.",
     "cover": "/images/short-korean-home-cooking.png",

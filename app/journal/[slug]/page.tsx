@@ -94,6 +94,9 @@ export default async function JournalEntryPage({
   const book = bookFor(story.themes, story.slug, story.title);
   const bookCta = { href: book.href, label: `Get ${book.title} on Amazon` };
 
+  const closesWithPdfOffer = story.slug === "korean-side-dishes-easy-banchan-recipes";
+  const pdfOffer = <PdfCookbooks placement={`journal-${story.slug}`} topic={story.slug} />;
+
   const formattedDate = new Date(story.date).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -210,7 +213,7 @@ export default async function JournalEntryPage({
           <ShopPantry ingredients={shopIngredients} />
 
           <GuideCallout guides={guideLinks} />
-          <PdfCookbooks placement={`journal-${story.slug}`} topic={story.slug} />
+          {!closesWithPdfOffer && pdfOffer}
 
           {/* Pantry cross-links */}
           {pantryRefs.length > 0 ? (
@@ -285,16 +288,19 @@ export default async function JournalEntryPage({
             </div>
           ) : null}
 
-          {/* Book CTA */}
-          <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
-            <p className="font-display italic text-display-3 text-ink/60 mb-6 leading-tight">
-              The full recipes live in the book.
-            </p>
-            <AmazonCTA href={bookCta.href} label={bookCta.label} />
-            <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
-              Paperback $19.99 · Kindle $9.99
-            </p>
-          </div>
+          {closesWithPdfOffer ? (
+            pdfOffer
+          ) : (
+            <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
+              <p className="font-display italic text-display-3 text-ink/60 mb-6 leading-tight">
+                The full recipes live in the book.
+              </p>
+              <AmazonCTA href={bookCta.href} label={bookCta.label} />
+              <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
+                Paperback $19.99 · Kindle $9.99
+              </p>
+            </div>
+          )}
 
           <NextPrevious
             prev={prev ? { slug: prev.slug, title: prev.title } : undefined}
