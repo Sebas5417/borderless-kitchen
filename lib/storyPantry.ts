@@ -1,5 +1,5 @@
 import type { PantryEntry } from "contentlayer/generated";
-import { isShoppable } from "@/lib/pantryShopLink";
+import { isShoppable, pantryShopUrl } from "@/lib/pantryShopLink";
 
 /**
  * The shoppable pantry ingredients a journal story actually cooks with.
@@ -61,7 +61,8 @@ export function shoppableIngredientsFor(
   // "for the sake of" is not a bottle of sake.
   const text = bodyRaw.replace(/\bsake of\b/gi, "");
   const scored = entries
-    .filter((entry) => isShoppable(entry) && !NOT_SOLD_ONLINE.has(entry.slug))
+    // Resolve before ranking so an unavailable item cannot crowd out a working link.
+    .filter((entry) => isShoppable(entry) && !NOT_SOLD_ONLINE.has(entry.slug) && !!pantryShopUrl(entry.term))
     .map((entry) => {
       // Count distinct match positions, so an alias that is a prefix of the term
       // ("Parmigiano" inside "Parmigiano Reggiano") does not count one mention twice.
