@@ -29,10 +29,18 @@ export function AffiliateLink({
       page_path: window.location.pathname,
       source_placement: placement,
     };
-    const { hostname, pathname } = event.currentTarget;
+    const { hostname, pathname, href, textContent } = event.currentTarget;
     if (merchant === "amazon" && /^(?:www\.)?amazon\.com$/i.test(hostname)) {
       const asin = pathname.match(/\/(?:dp|gp\/product)\/([a-z0-9]{10})(?:\/|$)/i)?.[1];
-      if (asin) parameters.affiliate_product_asin = asin.toUpperCase();
+      // Retain the dimensions from both trackers on the single component event.
+      if (asin) {
+        parameters.affiliate_product_asin = asin.toUpperCase();
+        parameters.asin = asin.toUpperCase();
+      }
+      const query = new URL(href).searchParams.get("k");
+      if (query) parameters.query = query;
+      parameters.link_type = asin ? "product" : "search";
+      parameters.link_text = (textContent ?? "").trim().slice(0, 100);
     }
     (window as WindowWithGtag).gtag?.("event", "affiliate_click", parameters);
   }
@@ -40,6 +48,7 @@ export function AffiliateLink({
   return (
     <a
       {...anchor}
+      data-affiliate-tracker="component"
       onClick={(event) => {
         onClick?.(event);
         recordClick(event);

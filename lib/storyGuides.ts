@@ -46,7 +46,10 @@ export const GUIDE_RULES: GuideRule[] = [
   { slug: "soy-sauce-vs-tamari-difference", terms: ["tamari"] },
   { slug: "panko-vs-breadcrumbs-difference", terms: ["panko"] },
   { slug: "kewpie-vs-regular-mayonnaise-difference", terms: ["Kewpie"] },
-  { slug: "mirin-vs-rice-vinegar-difference", terms: ["mirin"] },
+  { slug: "mirin-vs-rice-vinegar-difference", terms: ["mirin", "rice vinegar"] },
+  { slug: "kombu-vs-wakame-vs-nori-difference", terms: ["nori", "wakame"] },
+  { slug: "what-is-shichimi-togarashi-japanese-seven-spice", terms: ["togarashi", "shichimi"] },
+  { slug: "yuzu-citrus-what-it-is-and-how-to-use-it", terms: ["yuzu"] },
 ];
 
 function escape(s: string): string {

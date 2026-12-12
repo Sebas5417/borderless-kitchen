@@ -19,7 +19,8 @@ export function AffiliateClickTracker() {
     function onClick(event: MouseEvent) {
       const target = event.target as Element | null;
       const link = target?.closest?.("a[href]") as HTMLAnchorElement | null;
-      if (!link) return;
+      // AffiliateLink owns primary and middle clicks on its own anchors.
+      if (!link || link.dataset.affiliateTracker === "component") return;
       let url: URL;
       try {
         url = new URL(link.href);

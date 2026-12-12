@@ -27,6 +27,8 @@ const PRODUCTS: Record<string, string> = {
   "haechandle gochujang": "B07BDRMFDZ",
   "cj haechandle gochujang": "B07BDRMFDZ",
   "gochujang": "B07BDRMFDZ",
+  "fish sauce": "B00B617XK2",
+  "pecorino romano": "B078F7M6GJ",
   "red boat fish sauce": "B00B617XK2",
   "fulvi pecorino romano": "B078F7M6GJ",
   "tutto calabria calabrian chili in oil": "B004ROGVCG",

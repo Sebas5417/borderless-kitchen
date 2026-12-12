@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, type ComponentProps, type ReactNode } from "react";
 import { PdfOfferLink } from "./PdfOfferLink";
 
-const recipes = ["noodle_method", "pressure_cooker_braise", "weekend_braise_for_four"];
+const recipes = ["noodle_method", "pressure_cooker_braise", "weekend_braise_for_four", "dried_chile_guide"];
 const referral = "birria_ramen";
 
 function bookHref(href: string, query: URLSearchParams) {
