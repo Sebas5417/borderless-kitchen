@@ -2,31 +2,39 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { AffiliateClickTracker } from "@/components/analytics/AffiliateClickTracker";
 import Script from "next/script";
-import { Playfair_Display, Montserrat, Lato } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import "./fonts/fonts.css";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-display.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/playfair-display-italic.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-display-latin",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ui",
+const montserrat = localFont({
+  src: "./fonts/montserrat.woff2",
+  weight: "400 600",
+  style: "normal",
+  variable: "--font-ui-latin",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-body",
+const lato = localFont({
+  src: [
+    { path: "./fonts/lato-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/lato-bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-body-latin",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const siteUrl =
