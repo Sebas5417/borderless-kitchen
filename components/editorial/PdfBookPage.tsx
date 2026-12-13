@@ -34,7 +34,7 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
         <div><p className="font-ui text-eyebrow uppercase text-vermillion mb-4">PDF cookbook by Sebastian Dri</p>
           <h1 className="font-display text-display-2">{book.title}</h1>
           <p className="font-body text-lg mt-5 text-ink/80">{book.summary}</p>
-          <p className="font-ui mt-5">{book.price} USD ? {book.pages} pages ? English ? Digital PDF</p>
+          <p className="font-ui mt-5">{book.price} USD · {book.pages} pages · English · Digital PDF</p>
           <p className="font-body text-sm mt-3 text-ink/70">This is a digital download. No printed book is shipped. Confirm the current price and any applicable tax at checkout on Gumroad.</p>
           <CheckoutLink href={cookbookUrl(book.href, "product-page", book.id)} productId={book.id} placement="product-page-primary" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 px-6 py-4 bg-ink text-paper font-ui hover:bg-vermillion">Get the PDF on Gumroad</CheckoutLink>
           <PdfOfferLink href={book.preview} productId={book.id} placement="product-page" preview target="_blank" rel="noopener noreferrer" className="block mt-5 underline underline-offset-4 font-body">Read the free cover and contents preview</PdfOfferLink>
@@ -55,6 +55,6 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
       <p><Link href={`/recipes/cuisine/${detail.recipes}`} className="underline underline-offset-4">Explore related free recipes</Link></p>
       <p><Link href="/books/compare" className="underline underline-offset-4">Compare all six cookbooks and guides</Link></p>
     </div></Container></section>
-    <section className="py-12 border-t border-hairline"><Container><h2 className="font-display text-3xl mb-6">Other PDF guides</h2><ul className="grid gap-5 sm:grid-cols-3 font-body text-lg">{PDF_COOKBOOKS.filter(b => b.id !== book.id).map(b => <li key={b.id}><Link className="underline underline-offset-4" href={`/books/${b.id}`}>{b.title}</Link><p className="text-sm text-ink/70 mt-2">{b.pages} pages ? {b.price} USD</p></li>)}</ul></Container></section>
+    <section className="py-12 border-t border-hairline"><Container><h2 className="font-display text-3xl mb-6">Other PDF guides</h2><ul className="grid gap-5 sm:grid-cols-3 font-body text-lg">{PDF_COOKBOOKS.filter(b => b.id !== book.id).map(b => <li key={b.id}><Link className="underline underline-offset-4" href={`/books/${b.id}`}>{b.title}</Link><p className="text-sm text-ink/70 mt-2">{b.pages} pages · {b.price} USD</p></li>)}</ul></Container></section>
   </>;
 }
