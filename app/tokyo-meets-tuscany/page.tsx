@@ -254,6 +254,27 @@ export default function TokyoMeetsTuscanyPage() {
         </Container>
       </section>
 
+      <section aria-labelledby="tmt-kit-heading" className="border-y border-ink/10 bg-paper py-12">
+        <Container>
+          <div className="max-w-prose">
+            <h2 id="tmt-kit-heading" className="font-display text-3xl text-ink">
+              Will your lunch box fit your bag?
+            </h2>
+            <p className="mt-3 font-body text-base text-ink/70">
+              Packing leftovers from Tokyo Meets Tuscany? The free Container Shopping Kit
+              helps you measure your bag and compare it with the outside of a lidded
+              container. It is available separately from the cookbook.
+            </p>
+            <Link
+              href="/tools#container-shopping-kit"
+              className="mt-4 inline-flex min-h-[44px] items-center font-ui font-semibold text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Get the free Container Shopping Kit
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       {/* Food image break */}
       <section className="relative h-64 md:h-96 overflow-hidden">
         <Image
