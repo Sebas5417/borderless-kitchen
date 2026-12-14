@@ -71,6 +71,11 @@ export default function ToolsPage() {
             Download the Container Shopping Kit (PDF)
           </PdfOfferLink>
           <p className="mt-3 font-body text-sm text-ink/70">Free PDF · 3 US Letter pages</p>
+          <p className="mt-3 font-body text-sm text-ink/70">
+            <Link href="/journal/japanese-bento-box-guide-what-it-is-how-to-make-one" className="underline underline-offset-4 hover:text-vermillion">
+              How to pack a bento box
+            </Link>
+          </p>
         </section>
         <section aria-labelledby="kitchen-guides" className="mt-10 border-t border-hairline pt-8">
           <h2 id="kitchen-guides" className="font-display text-2xl text-ink mb-5">
