@@ -1,10 +1,21 @@
 import type { PantryEntry } from "contentlayer/generated";
 import { pantryShopUrl } from "@/lib/pantryShopLink";
 
+/** Show the notice before the article unless the author already included one. */
+export function ArticleAffiliateNotice({ body }: { body: string }) {
+  const firstTag = body.indexOf("tag=borderlesskitchen-20");
+  if (firstTag < 0 || /as an amazon associate\b/i.test(body.slice(0, firstTag))) return null;
+  return (
+    <p className="max-w-prose mx-auto mb-6 font-ui text-sm leading-relaxed text-ink/75">
+      As an Amazon Associate we earn from qualifying purchases. Amazon links in this article are affiliate links.
+    </p>
+  );
+}
+
 /**
  * "Shop the pantry": verified Amazon product links for the ingredients a page cooks
  * with (see lib/storyPantry.ts for how they are picked). The disclosure sits
- * directly under the links, per the Associates Operating Agreement and FTC.
+ * immediately above the links.
  */
 export function ShopPantry({ ingredients }: { ingredients: PantryEntry[] }) {
   const products = ingredients.flatMap((entry) => {
@@ -16,6 +27,10 @@ export function ShopPantry({ ingredients }: { ingredients: PantryEntry[] }) {
     <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
       <p className="font-ui text-eyebrow uppercase text-ink/50 mb-4">
         Shop the pantry
+      </p>
+      <p className="font-ui text-xs leading-relaxed text-ink/75 mb-4">
+        As an Amazon Associate we earn from qualifying purchases. These are
+        affiliate links &mdash; they cost you nothing extra.
       </p>
       <ul className="flex flex-wrap gap-3">
         {products.map(({ entry: e, href }) => (
@@ -31,10 +46,6 @@ export function ShopPantry({ ingredients }: { ingredients: PantryEntry[] }) {
           </li>
         ))}
       </ul>
-      <p className="font-ui text-xs leading-relaxed text-ink/75 mt-4">
-        As an Amazon Associate we earn from qualifying purchases. These are
-        affiliate links &mdash; they cost you nothing extra.
-      </p>
     </div>
   );
 }

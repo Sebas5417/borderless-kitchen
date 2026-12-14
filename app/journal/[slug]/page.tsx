@@ -8,7 +8,7 @@ import { allStories, allPantryEntries, allFreeRecipes } from "contentlayer/gener
 import { relatedRecipesFor } from "@/lib/relatedRecipes";
 import { relatedStoriesFor } from "@/lib/relatedStories";
 import { shoppableIngredientsFor } from "@/lib/storyPantry";
-import { ShopPantry } from "@/components/cta/ShopPantry";
+import { ArticleAffiliateNotice, ShopPantry } from "@/components/cta/ShopPantry";
 import { GuideCallout } from "@/components/cta/GuideCallout";
 import { guidesFor } from "@/lib/storyGuides";
 import { breadcrumbJson } from "@/lib/breadcrumbSchema";
@@ -186,6 +186,7 @@ export default async function JournalEntryPage({
       {/* Body */}
       <article className="py-16 md:py-24">
         <Container>
+          <ArticleAffiliateNotice body={story.body.raw} />
           <ProseLayout>
             <MDXContent
               code={story.body.code}
@@ -193,21 +194,6 @@ export default async function JournalEntryPage({
               pantrySlugs={allPantryEntries.map((e) => e.slug)}
             />
           </ProseLayout>
-
-          {/* In-body affiliate disclosure, for the 13 posts that link products
-              inside the prose. The book CTA below carries its own disclosure via
-              AmazonCTA, which covers every page. */}
-          {story.body.raw.includes("tag=borderlesskitchen-20") ? (
-            <div className="max-w-prose mx-auto mt-12 pt-6 border-t border-hairline">
-              <p className="font-ui text-sm leading-relaxed text-ink/60">
-                Borderless Kitchen is a participant in the Amazon Services LLC
-                Associates Program. As an Amazon Associate we earn from qualifying
-                purchases. Product links on this page are affiliate links &mdash; they
-                cost you nothing extra, and we only recommend equipment and
-                ingredients we would tell a friend to buy.
-              </p>
-            </div>
-          ) : null}
 
           {/* Shop the pantry (2026-10-09) */}
           <ShopPantry ingredients={shopIngredients} />
