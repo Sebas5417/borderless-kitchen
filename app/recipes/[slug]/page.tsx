@@ -11,7 +11,7 @@ import { Container } from "@/components/layout/Container";
 import { ProseLayout } from "@/components/editorial/ProseLayout";
 import { MDXContent } from "@/components/MDXContent";
 import { AmazonCTA } from "@/components/cta/AmazonCTA";
-import { ShopPantry } from "@/components/cta/ShopPantry";
+import { ArticleAffiliateNotice, ShopPantry } from "@/components/cta/ShopPantry";
 import { shoppableIngredientsFor } from "@/lib/storyPantry";
 import { GuideCallout } from "@/components/cta/GuideCallout";
 import { guidesFor } from "@/lib/storyGuides";
@@ -219,6 +219,7 @@ export default async function RecipePage({
       {/* Body */}
       <article className="py-16 md:py-24">
         <Container>
+          <ArticleAffiliateNotice body={recipe.body.raw} />
           <ProseLayout>
             <MDXContent code={recipe.body.code} />
           </ProseLayout>

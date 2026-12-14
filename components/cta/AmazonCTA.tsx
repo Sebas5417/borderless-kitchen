@@ -40,6 +40,11 @@ export function AmazonCTA({
 
   return (
     <>
+      {hideDisclosure ? null : (
+        <p className="font-ui text-xs leading-relaxed text-ink/45 mb-4 max-w-prose">
+          As an Amazon Associate we earn from qualifying purchases. This is an affiliate link &mdash; it costs you nothing extra.
+        </p>
+      )}
       <a
         href={href}
         target="_blank"
@@ -52,11 +57,6 @@ export function AmazonCTA({
       >
         {label}
       </a>
-      {hideDisclosure ? null : (
-        <p className="font-ui text-xs leading-relaxed text-ink/45 mt-4 max-w-prose">
-          As an Amazon Associate we earn from qualifying purchases. This is an affiliate link &mdash; it costs you nothing extra.
-        </p>
-      )}
     </>
   );
 }
