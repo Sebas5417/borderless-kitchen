@@ -38,6 +38,27 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
           <p className="font-body text-sm mt-3 text-ink/70">This is a digital download. No printed book is shipped. Confirm the current price and any applicable tax at checkout on Gumroad.</p>
           <CheckoutLink href={cookbookUrl(book.href, "product-page", book.id)} productId={book.id} placement="product-page-primary" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 px-6 py-4 bg-ink text-paper font-ui hover:bg-vermillion">Get the PDF on Gumroad</CheckoutLink>
           <PdfOfferLink href={book.preview} productId={book.id} placement="product-page" preview target="_blank" rel="noopener noreferrer" className="block mt-5 underline underline-offset-4 font-body">Read the free cover and contents preview</PdfOfferLink>
+          {(book.id === "the-japanese-pantry" || book.id === "korean-mexican-fusion") && (
+            <details className="mt-6 rounded-lg border border-hairline bg-paper px-5 py-4 font-body">
+              <summary className="cursor-pointer font-display text-xl">
+                {book.id === "the-japanese-pantry"
+                  ? "Try it tonight · Mirin or rice vinegar?"
+                  : "Try it tonight · A crisp kimchi quesadilla"}
+              </summary>
+              {book.id === "the-japanese-pantry" ? (
+                <div className="mt-3 space-y-3">
+                  <p>Making a glaze for mushrooms? Mirin adds sweetness as the sauce reduces. For a bright cucumber salad, reach for unseasoned rice vinegar. Swapping one for the other changes the balance of the whole dish.</p>
+                  <p>Before you buy another bottle, check whether the recipe needs sweetness or acidity. The guide covers both bottles and 23 more pantry ingredients.</p>
+                </div>
+              ) : (
+                <div className="mt-3 space-y-3">
+                  <p>Drain and chop a forkful of kimchi. Put a thin layer of shredded cheese on half a tortilla, scatter the kimchi over it and top with a little more cheese. Fold and toast in a dry skillet over medium heat until both sides are crisp and the cheese melts.</p>
+                  <p>Draining keeps the tortilla crisp. The tang cuts through the cheese. The full cookbook pairs its kimchi quesadilla with doenjang crema.</p>
+                </div>
+              )}
+              <p className="mt-3 text-sm text-ink/70">A free kitchen tip written for this page. The preview above shows the book’s cover and contents.</p>
+            </details>
+          )}
         </div>
       </div>
     </Container></section>
