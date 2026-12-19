@@ -1,4 +1,5 @@
 import { PDF_COOKBOOKS } from "@/lib/pdfCookbooks";
+import { COLORING_SAMPLER_PATH, coloringBookPath, orderableColoringBooks } from "@/lib/coloringBooks";
 import { storyModifiedAt } from "@/lib/contentDates";
 import { MetadataRoute } from "next";
 import {
@@ -94,7 +95,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/recipes`, lastModified: newestRecipe, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/shop`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/tools`, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${siteUrl}/printables/coloring-sampler`, changeFrequency: "monthly", priority: 0.6 },
+    { url: siteUrl + COLORING_SAMPLER_PATH, changeFrequency: "monthly", priority: 0.6 },
+    ...orderableColoringBooks.map((book) => ({
+      url: siteUrl + coloringBookPath(book.slug),
+      changeFrequency: "monthly" as const,
+    })),
     { url: `${siteUrl}/pantry-match`, changeFrequency: "monthly", priority: 0.7 },
     // No lastModified: the page is a hand-written list of products, so nothing in the
     // content implies a date and stamping today's would be the fake-lastmod problem again.
