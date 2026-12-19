@@ -123,7 +123,8 @@ export default function ColoringSamplerPage() {
             {books.map((book) => (
               <li
                 key={book.slug}
-                className="flex flex-col overflow-hidden rounded-xl border border-[#e6decd] bg-[#fffcf7]"
+                id={`${book.slug}-paperback`}
+                className="flex scroll-mt-24 flex-col overflow-hidden rounded-xl border border-[#e6decd] bg-[#fffcf7]"
               >
                 <div className={`flex justify-center px-7 py-5 ${book.coverBackground}`}>
                   <Image
