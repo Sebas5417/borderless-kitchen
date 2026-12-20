@@ -213,11 +213,11 @@ const DIGITAL: DigitalItem[] = [
   },
   {
     name: "The Fusion Flavor Playbook",
-    format: "PDF · $12",
+    format: "PDF · View price on Gumroad",
     note:
       "The pairing logic on its own: which ingredients swap for which across cuisines, and why it works.",
     cta: "Get the playbook",
-    href: GUMROAD_PLAYBOOK,
+    href: GUMROAD_PLAYBOOK + "?utm_source=borderlesskitchenseries&utm_medium=referral&utm_campaign=playbook&utm_content=shop-printable-guides",
   },
   {
     name: "Kitchen Printables",
