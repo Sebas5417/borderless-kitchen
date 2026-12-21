@@ -21,6 +21,8 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const book = PDF_COOKBOOKS.find(b => b.id === slug);
   if (!book) notFound();
+  const sampleTip = book.id === "the-japanese-pantry" ? "a mushroom glaze and cucumber salad"
+    : book.id === "korean-mexican-fusion" ? "a crisp kimchi quesadilla" : null;
   const CheckoutLink = book.id === "korean-mexican-fusion" ? BirriaCheckoutLink : PdfOfferLink;
   const detail = PDF_DETAILS[book.id];
   const schema = { "@context": "https://schema.org", "@type": ["Book", "Product"], "@id": `${SITE}/books/${book.id}#book`, name: book.title, description: book.summary, image: `${SITE}${book.cover}`, url: `${SITE}/books/${book.id}`, sku: book.id, author: { "@type": "Person", name: "Sebastian Dri", url: `${SITE}/about` }, bookFormat: "https://schema.org/EBook", numberOfPages: book.pages, inLanguage: "en", offers: { "@type": "Offer", url: book.href, priceCurrency: "USD", price: book.price.slice(1), seller: { "@type": "Person", name: "Sebastian Dri" } } };
@@ -37,7 +39,7 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
           <p className="font-ui mt-5">{book.price} USD · {book.pages} pages · English · Digital PDF</p>
           <p className="font-body text-sm mt-3 text-ink/70">This is a digital download. No printed book is shipped. Confirm the current price and any applicable tax at checkout on Gumroad.</p>
           <CheckoutLink href={cookbookUrl(book.href, "product-page", book.id)} productId={book.id} placement="product-page-primary" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 px-6 py-4 bg-ink text-paper font-ui hover:bg-vermillion">Get the PDF on Gumroad</CheckoutLink>
-          <PdfOfferLink href={book.preview} productId={book.id} placement="product-page" preview target="_blank" rel="noopener noreferrer" className="block mt-5 underline underline-offset-4 font-body">Read the free cover and contents preview</PdfOfferLink>
+          <PdfOfferLink href={book.preview} productId={book.id} placement="product-page" preview target="_blank" rel="noopener noreferrer" className="block mt-5 underline underline-offset-4 font-body">{sampleTip ? `Free PDF preview with tips for ${sampleTip}` : "Read the free cover and contents preview"}</PdfOfferLink>
           {(book.id === "the-japanese-pantry" || book.id === "korean-mexican-fusion") && (
             <details className="mt-6 rounded-lg border border-hairline bg-paper px-5 py-4 font-body">
               <summary className="cursor-pointer font-display text-xl">
@@ -56,7 +58,7 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
                   <p>Draining keeps the tortilla crisp. The tang cuts through the cheese. The full cookbook pairs its kimchi quesadilla with doenjang crema.</p>
                 </div>
               )}
-              <p className="mt-3 text-sm text-ink/70">A free kitchen tip written for this page. The preview above shows the book’s cover and contents.</p>
+              <p className="mt-3 text-sm text-ink/70">A free kitchen tip written for this page. {sampleTip ? "The free preview includes a separate illustrated cooking tip." : "The preview above shows the book’s cover and contents."}</p>
             </details>
           )}
         </div>
@@ -70,7 +72,7 @@ export default async function PdfBookPage({ params }: { params: Promise<{ slug: 
     </div></Container></section>
     <section className="py-12 border-t border-hairline"><Container><div className="max-w-prose font-body text-lg space-y-6">
       <h2 className="font-display text-3xl">Before you choose</h2>
-      <div><h3 className="font-display text-2xl">Is this the complete book preview?</h3><p className="mt-3">The free sample contains the cover and contents. The complete {book.pages}-page PDF is sold separately on Gumroad.</p></div>
+      <div><h3 className="font-display text-2xl">Is this the complete book preview?</h3><p className="mt-3">The free sample contains the cover and contents{sampleTip ? `, plus an illustrated page on making ${sampleTip}` : ""}. The complete {book.pages}-page PDF is sold separately on Gumroad.</p></div>
       <div><h3 className="font-display text-2xl">Is it the same as the printed series?</h3><p className="mt-3">This is a separate PDF guide. Tokyo Meets Tuscany and Seoul Meets Mexico City are different books available through Amazon in paperback and Kindle editions.</p></div>
       <div><h3 className="font-display text-2xl">Where do I complete the purchase?</h3><p className="mt-3">The purchase button opens the product listing on Gumroad. Review the price, delivery information and applicable terms there before paying.</p></div>
       <p><Link href={`/recipes/cuisine/${detail.recipes}`} className="underline underline-offset-4">Explore related free recipes</Link></p>
