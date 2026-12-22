@@ -70,6 +70,17 @@ export default function PrintablesPage() {
         </Container>
       </section>
 
+      <section className="pb-10">
+        <Container>
+          <Link
+            href="/printables/coloring-sampler"
+            className="inline-flex font-ui font-semibold text-ink underline underline-offset-4 hover:text-vermillion"
+          >
+            Print three free coloring pages
+          </Link>
+        </Container>
+      </section>
+
       {/* The list */}
       <section className="pb-8">
         <Container>

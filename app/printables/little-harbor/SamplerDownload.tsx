@@ -2,18 +2,21 @@
 
 import type { ReactNode } from "react";
 
+type DownloadEvent = "little_harbor_download" | "coloring_sampler_download";
 type PaperSize = "us_letter" | "a4";
 type SamplerWindow = Window & {
-  gtag?: (command: "event", name: string, params: { paper_size: PaperSize; page_path: string }) => void;
+  gtag?: (command: "event", name: DownloadEvent, params: { paper_size: PaperSize; page_path: string }) => void;
 };
 
 export function SamplerDownload({
   href,
   paperSize,
+  eventName = "little_harbor_download",
   children,
 }: {
   href: string;
   paperSize: PaperSize;
+  eventName?: DownloadEvent;
   children: ReactNode;
 }) {
   return (
@@ -21,7 +24,7 @@ export function SamplerDownload({
       href={href}
       download
       onClick={() => {
-        (window as SamplerWindow).gtag?.("event", "little_harbor_download", {
+        (window as SamplerWindow).gtag?.("event", eventName, {
           paper_size: paperSize,
           page_path: window.location.pathname,
         });
