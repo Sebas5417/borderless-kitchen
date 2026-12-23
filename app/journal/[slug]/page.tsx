@@ -1,5 +1,6 @@
 import { storyModifiedAt } from "@/lib/contentDates";
 import { PdfCookbooks } from "@/components/cta/PdfCookbooks";
+import { JOURNAL_PDF_CTA_TOPIC } from "@/lib/journalPdfCtaTopics";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -95,7 +96,7 @@ export default async function JournalEntryPage({
   const bookCta = { href: book.href, label: `Get ${book.title} on Amazon` };
 
   const closesWithPdfOffer = story.slug === "korean-side-dishes-easy-banchan-recipes";
-  const pdfOffer = <PdfCookbooks placement={`journal-${story.slug}`} topic={story.slug} />;
+  const pdfOffer = <PdfCookbooks placement={`journal-${story.slug}`} topic={JOURNAL_PDF_CTA_TOPIC[story.slug] ?? story.slug} />;
 
   const formattedDate = new Date(story.date).toLocaleDateString("en-US", {
     month: "long",
