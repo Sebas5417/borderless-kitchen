@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PdfCookbooks } from "@/components/cta/PdfCookbooks";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -64,6 +65,23 @@ export default function InstagramPage() {
             <Link href="/kimchi-night" className="inline-flex mt-6 rounded bg-paper px-6 py-3 font-ui font-semibold text-charcoal-deep underline underline-offset-4">
               Get the free kimchi dinner card
             </Link>
+            <aside aria-label="Free coloring pages" className="mt-8 max-w-3xl rounded-2xl bg-paper p-5 text-ink sm:flex sm:items-center sm:gap-6">
+              <Image
+                src="/color-break/2026-12-22_1-kettle-v1.jpg"
+                alt="A kettle, teacup and sliced lemon to color"
+                width={1080}
+                height={1350}
+                className="hidden h-auto w-32 rounded-lg sm:block"
+              />
+              <div>
+                <p className="font-display text-2xl leading-tight">While the kettle boils</p>
+                <p className="mt-2 font-body leading-relaxed">Start with the kettle. Tap a color or print the page for your pencils. No sign-up needed.</p>
+                <div className="mt-4 flex flex-wrap items-center gap-4 font-ui font-semibold">
+                  <a href="https://sebastian-dri-books.vercel.app/coloring-books/free-coloring-pages/?utm_source=instagram&utm_medium=organic_social&utm_campaign=tea_break&utm_content=instagram#kettle" className="inline-flex rounded bg-ink px-4 py-3 text-paper">Color 12 free pages</a>
+                  <a href="https://sebastian-dri-books.vercel.app/coloring-books/?utm_source=instagram&utm_medium=organic_social&utm_campaign=tea_break&utm_content=instagram_catalog" className="underline underline-offset-4">Browse all 10 coloring books</a>
+                </div>
+              </div>
+            </aside>
             <h2 className="font-display text-display-2 text-paper mt-16 leading-tight max-w-3xl">
               Here&rsquo;s the recipe pack.
             </h2>
