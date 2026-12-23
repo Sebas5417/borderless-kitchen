@@ -96,6 +96,13 @@ export default function ColoringSamplerPage() {
               </a>
             </div>
             <p className="mt-4 font-ui text-sm text-[#4b615b]">US Letter PDF · No sign-up required</p>
+            <div className="mt-5 border-t border-[#e6decd] pt-5 font-ui">
+              <p className="font-display text-xl">Prefer to color on screen?</p>
+              <div className="mt-3 flex flex-wrap gap-4 font-semibold text-[#28514c]">
+                <a className="underline underline-offset-4" href="https://sebastian-dri-books.vercel.app/coloring-books/free-coloring-pages/?utm_source=borderless_kitchen&utm_medium=referral&utm_campaign=tea_break&utm_content=coloring_sampler#cabin">Color 12 free pages</a>
+                <a className="underline underline-offset-4" href="https://sebastian-dri-books.vercel.app/coloring-books/?utm_source=borderless_kitchen&utm_medium=referral&utm_campaign=tea_break&utm_content=coloring_sampler_catalog">Preview all 10 coloring books</a>
+              </div>
+            </div>
           </header>
           <Image
             src={hero.url}
