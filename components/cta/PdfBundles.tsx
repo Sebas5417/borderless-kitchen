@@ -4,14 +4,12 @@ const bundles = [
   {
     title: "Japanese Pantry & Breakfast PDF Bundle",
     description: "The Japanese Pantry and Japanese Breakfast together: 70 pages across two English-language PDF guides.",
-    price: "$8.99",
     href: "https://facelesschannel.gumroad.com/l/japanese-pantry-breakfast-bundle",
     id: "japanese",
   },
   {
     title: "Korean Cooking & Fusion PDF Bundle",
     description: "Korean Home Cooking and Korean-Mexican Fusion together: 84 pages across two English-language PDF cookbooks.",
-    price: "$11.99",
     href: "https://facelesschannel.gumroad.com/l/korean-cooking-fusion-bundle",
     id: "korean",
   },
@@ -38,7 +36,7 @@ export function PdfBundles({ placement }: { placement: string }) {
             <article key={bundle.id} className="border border-hairline p-6">
               <h3 className="font-display text-2xl">{bundle.title}</h3>
               <p className="font-body text-lg text-ink/75 mt-4">{bundle.description}</p>
-              <p className="font-ui text-sm text-vermillion mt-4">{bundle.price} USD · two PDF guides · no physical shipment</p>
+              <p className="font-ui text-sm text-vermillion mt-4">Two PDF guides · price shown on Gumroad · no physical shipment</p>
               <p className="font-body text-sm text-ink/65 mt-3">If you already own either guide, compare the included products before buying. Confirm current price and any tax at checkout.</p>
               <a href={bundleUrl(bundle.href, placement, bundle.id)} target="_blank" rel="noopener noreferrer" className="inline-block mt-5 bg-ink text-paper px-4 py-3 font-ui text-xs hover:bg-vermillion transition-colors">
                 See the bundle on Gumroad →
