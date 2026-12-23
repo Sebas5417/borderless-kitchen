@@ -251,7 +251,7 @@ export default function Day5Page() {
                   <p className="font-body text-sm text-ink/60 leading-relaxed max-w-prose">
                     {GUMROAD_WORKBOOK_URL
                       ? "All five lessons as a printable 24-page PDF, plus a pantry shopping list, substitution chart and one-week cooking plan."
-                      : "The pairing logic from this course on its own: which ingredients swap for which across cuisines, and why it works. PDF, $12."}
+                      : "The pairing logic from this course on its own: which ingredients swap for which across cuisines, and why it works. PDF. View price on Gumroad."}
                   </p>
                 </div>
                 <a

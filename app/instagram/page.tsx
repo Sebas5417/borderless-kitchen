@@ -260,7 +260,7 @@ export default function InstagramPage() {
                 rel="noopener noreferrer"
                 className="mt-6 md:mt-0 inline-flex shrink-0 items-center font-ui text-eyebrow uppercase text-paper border-b border-paper pb-1 hover:text-vermillion hover:border-vermillion transition-colors duration-300"
               >
-                Get it — $12
+                Get it — view price on Gumroad
               </a>
             </div>
           </FadeRise>
