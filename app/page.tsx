@@ -216,6 +216,17 @@ export default function HomePage() {
         </Container>
       </section>
 
+      <section className="border-t border-hairline bg-paper py-8">
+        <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <p className="font-body text-base text-ink/75">
+            Pick a quiet kitchen or a snowy cabin to color. Try three drawings free.
+          </p>
+          <Link href="/printables/coloring-sampler" className="font-ui font-semibold text-ink underline underline-offset-4 hover:text-vermillion">
+            Browse coloring books
+          </Link>
+        </Container>
+      </section>
+
       {/* 4. Series preview */}
       <section className="py-24 md:py-32 border-t border-hairline">
         <Container>
