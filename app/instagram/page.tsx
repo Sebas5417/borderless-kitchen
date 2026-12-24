@@ -233,7 +233,7 @@ export default function InstagramPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center font-ui text-eyebrow uppercase text-paper/60 border-b border-paper/30 pb-1 hover:text-vermillion hover:border-vermillion transition-colors duration-300"
                   >
-                    Digital edition — $19
+                    Digital edition — view price on Gumroad
                   </a>
                 </div>
               </article>
