@@ -58,7 +58,7 @@ const books = [
     sample: "Design Fifteen",
     sampleFile: "design-fifteen.png",
     sampleAlt: "An uncolored mandala with a star at the center and rings of petals and pointed shapes.",
-    amazonAsin: null,
+    amazonAsin: "B0HWZFGR75",
     buyLabel: "Buy Mindful Mandalas paperback",
     coverBackground: "bg-[#ebe1f0]",
   },
