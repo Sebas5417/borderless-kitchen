@@ -51,7 +51,8 @@ export async function generateMetadata({
   };
 }
 
-import { bookFor } from "@/lib/amazon";
+import { bookFor, SMMC_AMAZON } from "@/lib/amazon";
+import { priceLine } from "@/lib/bookPrices";
 
 export default async function JournalEntryPage({
   params,
@@ -93,6 +94,7 @@ export default async function JournalEntryPage({
     .map((g) => ({ slug: g.slug, title: g.title }));
 
   const book = bookFor(story.themes, story.slug, story.title);
+  const bookPriceLine = priceLine(book.href === SMMC_AMAZON ? "smmc" : "tmt");
   const bookCta = { href: book.href, label: `Get ${book.title} on Amazon` };
 
   const closesWithPdfOffer = story.slug === "korean-side-dishes-easy-banchan-recipes";
@@ -284,7 +286,7 @@ export default async function JournalEntryPage({
               </p>
               <AmazonCTA href={bookCta.href} label={bookCta.label} />
               <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
-                Paperback $19.99 · Kindle $9.99
+                {bookPriceLine}
               </p>
             </div>
           )}

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { TMT_AMAZON, SMMC_AMAZON } from "@/lib/amazon";
+import { BOOK_PRICES } from "@/lib/bookPrices";
 import { Container } from "@/components/layout/Container";
 import { FadeRise } from "@/components/motion/FadeRise";
 import { EmailCaptureCTA } from "@/components/cta/EmailCaptureCTA";
@@ -105,14 +106,18 @@ const smmcBookSchema = {
     name: "Borderless Kitchen",
     url: "https://borderlesskitchenseries.com/books",
   },
-  offers: {
-    "@type": "Offer",
-    url: SMMC_AMAZON,
-    priceCurrency: "USD",
-    price: "9.99",
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: "Amazon" },
-  },
+  ...(BOOK_PRICES.smmc
+    ? {
+      offers: {
+        "@type": "Offer",
+        url: SMMC_AMAZON,
+        priceCurrency: "USD",
+        price: BOOK_PRICES.smmc.kindle,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: "Amazon" },
+      }
+      }
+    : {}),
 };
 
 export default function SeoulMeetsMexicoCityPage() {

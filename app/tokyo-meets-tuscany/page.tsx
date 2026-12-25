@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { TMT_AMAZON } from "@/lib/amazon";
+import { BOOK_PRICES, priceLine } from "@/lib/bookPrices";
 import { Container } from "@/components/layout/Container";
 import { SubscribeForm } from "@/components/forms/SubscribeForm";
 import { SmmcWaitlist } from "@/components/cta/SmmcWaitlist";
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
 const AMAZON_URL = TMT_AMAZON;
 
 // Verified against the KDP interior + live Amazon listing (2026-07-26):
-// 30 recipes, 6 master sauces, 90 pages, paperback $19.99 / Kindle $9.99, ISBN 9798257577871.
+// 30 recipes, 6 master sauces, 90 pages, ISBN 9798257577871.
 const tmtBookSchema = {
   "@context": "https://schema.org",
   "@type": "Book",
@@ -63,14 +64,18 @@ const tmtBookSchema = {
     name: "Borderless Kitchen",
     url: "https://borderlesskitchenseries.com/books",
   },
-  offers: {
-    "@type": "Offer",
-    url: TMT_AMAZON,
-    priceCurrency: "USD",
-    price: "19.99",
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: "Amazon" },
-  },
+  ...(BOOK_PRICES.tmt
+    ? {
+      offers: {
+        "@type": "Offer",
+        url: TMT_AMAZON,
+        priceCurrency: "USD",
+        price: BOOK_PRICES.tmt.paperback,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: "Amazon" },
+      }
+      }
+    : {}),
 };
 
 const RECIPES = [
@@ -144,7 +149,7 @@ export default function TokyoMeetsTuscanyPage() {
               </a>
             </div>
             <p className="font-ui text-xs text-paper/40 mt-4">
-              Paperback $19.99 · Kindle $9.99
+              {priceLine("tmt")}
             </p>
           </FadeRise>
         </Container>
@@ -340,7 +345,7 @@ export default function TokyoMeetsTuscanyPage() {
                   Tokyo Meets Tuscany on Amazon →
                 </a>
                 <p className="font-ui text-xs text-ink/40 mt-3">
-                  Paperback $19.99 · Kindle $9.99
+                  {priceLine("tmt")}
                 </p>
               </div>
             </div>
