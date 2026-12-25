@@ -77,7 +77,7 @@ Hi,
 
 If you've liked cooking this way, *Seoul Meets Mexico City* (Volume II of Borderless Kitchen) is the full collection: 30 recipes and 6 master sauces where Korean and Mexican cooking meet. Gochujang beside guajillo. Doenjang beside mole.
 
-It's $9.99 on Kindle and $19.99 in paperback: **[Seoul Meets Mexico City →](https://borderlesskitchenseries.com/seoul-meets-mexico-city)** (the page links to Amazon)
+It's available on Kindle and in paperback: **[Seoul Meets Mexico City →](https://borderlesskitchenseries.com/seoul-meets-mexico-city)** (the page links to Amazon)
 
 If it's not for you, no problem. You'll still get the occasional free recipe from me, and you can unsubscribe any time with the link below.
 
@@ -86,6 +86,6 @@ If it's not for you, no problem. You'll still get the occasional free recipe fro
 ---
 
 ## Notes
-- **Prices:** check the Kindle and paperback prices on Amazon before activating. They match the BK gift guides ($9.99 Kindle / $19.99 paperback).
+- **Prices:** check the Kindle and paperback prices on Amazon before activating. The draft states no price; see lib/bookPrices.ts.
 - **No Amazon affiliate links in emails.** Amazon's Associates rules don't allow tagged links in email, so Email 4 links to the book page on the site, which carries the tagged Amazon link. Keep it that way.
 - **Unsubscribe link:** MailerLite adds the unsubscribe footer automatically. Leave it on.
