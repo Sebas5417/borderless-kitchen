@@ -77,3 +77,25 @@
     transform: scaleX(1);
   }
 }
+
+/* Markdown tables in articles (wrapped in contentlayer.config.ts).
+   Outside @layer so Tailwind keeps them: the class never appears in page code. */
+.article-table {
+  @apply my-8 overflow-x-auto;
+}
+.article-table table {
+  @apply w-full border-collapse text-left text-base;
+}
+.article-table th,
+.article-table td {
+  @apply border-b border-hairline px-3 py-3 align-top;
+  min-width: 7.5rem;
+}
+.article-table th {
+  @apply font-semibold;
+  border-bottom-color: theme("colors.ink");
+}
+.article-table th:first-child,
+.article-table td:first-child {
+  @apply pl-0;
+}
