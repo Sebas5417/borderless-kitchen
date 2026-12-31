@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { AmazonCTA } from "@/components/cta/AmazonCTA";
 import { Container } from "@/components/layout/Container";
 import { AMAZON_TAG } from "@/lib/affiliateProducts";
+import { breadcrumbJson } from "@/lib/breadcrumbSchema";
+import {
+  COLORING_ASSET_PATH as downloadRoot,
+  COLORING_SAMPLER_PATH as route,
+  coloringBookPath,
+  coloringBooks as books,
+} from "@/lib/coloringBooks";
 import { SamplerDownload } from "../little-harbor/SamplerDownload";
 
-const title = "Coloring Books & Three Free Coloring Pages";
+const title = "Adult Coloring Books & 3 Free Printable Pages";
 const description =
   "Look inside Borderless Kitchen Press coloring books, print three free sample pages, or shop the Cozy Winter and Cozy Kitchens paperbacks.";
-const route = "/printables/coloring-sampler";
-const downloadRoot = "/downloads/coloring-sampler";
 const hero = {
   url: downloadRoot + "/coloring-books-hero.jpg",
   width: 1200,
@@ -67,6 +73,10 @@ const books = [
 export default function ColoringSamplerPage() {
   return (
     <div className="bg-[#fffaf0] text-[#143740]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson([
+        { name: "Printables", path: "/printables" },
+        { name: "Coloring Books", path: route },
+      ]) }} />
       <section className="border-b border-[#e6decd] bg-[#fff6e6] py-10 md:py-16">
         <Container className="grid items-center gap-8 lg:grid-cols-[0.83fr_1fr] lg:gap-14">
           <header>
@@ -74,7 +84,7 @@ export default function ColoringSamplerPage() {
               Borderless Kitchen Press
             </p>
             <h1 className="mt-4 max-w-[11ch] font-display text-[clamp(2.85rem,6vw,5.15rem)] leading-[1.02] tracking-tight">
-              Find your next coloring book
+              Coloring books for cozy evenings
             </h1>
             <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-[#355453]">
               Pick a snowy evening, a cozy kitchen, or a page of patterns. See what&rsquo;s inside each
@@ -145,7 +155,11 @@ export default function ColoringSamplerPage() {
                 </div>
                 <div className="flex flex-1 flex-col p-5 lg:p-6">
                   <h3 className="font-display text-2xl font-medium leading-snug lg:text-[1.8rem]">
-                    {book.name}
+                    {book.amazonAsin ? (
+                      <Link href={coloringBookPath(book.slug)} className="underline-offset-4 hover:underline">
+                        {book.name}
+                      </Link>
+                    ) : book.name}
                   </h3>
                   <p className="mt-3 font-ui text-sm font-semibold text-[#42665f]">{book.hook}</p>
                   <p className="mb-5 mt-2 flex-1 font-body leading-relaxed text-[#355453]">{book.description}</p>
@@ -202,6 +216,12 @@ export default function ColoringSamplerPage() {
                 <figcaption className="mt-4">
                   <span className="block font-display text-xl font-medium">{book.sample}</span>
                   <span className="mt-1 block font-ui text-sm text-[#4b615b]">{book.name}</span>
+                  {book.amazonAsin && (
+                    <Link href={coloringBookPath(book.slug)}
+                      className="mt-2 inline-flex min-h-10 items-center font-ui text-sm font-semibold underline underline-offset-4">
+                      See book details <span aria-hidden="true" className="ml-2">&rarr;</span>
+                    </Link>
+                  )}
                 </figcaption>
               </figure>
             ))}

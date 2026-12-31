@@ -76,7 +76,7 @@ export default function PrintablesPage() {
             href="/printables/coloring-sampler"
             className="inline-flex font-ui font-semibold text-ink underline underline-offset-4 hover:text-vermillion"
           >
-            Print three free coloring pages
+            Browse adult coloring books and free printable samples
           </Link>
         </Container>
       </section>
