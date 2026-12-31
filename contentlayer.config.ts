@@ -108,6 +108,8 @@ export const Story = defineDocumentType(() => ({
     pantryRefs: { type: "list", of: { type: "string" } },
     heroImageAlt: { type: "string", required: true },
     heroImageSrc: { type: "string" },
+    /** The hero photo is a stand-in from another recipe; share previews use a title card instead. */
+    ogCard: { type: "boolean" },
   },
   computedFields: {
     slug: {
