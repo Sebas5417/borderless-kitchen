@@ -1,4 +1,24 @@
 import { defineDocumentType, defineNestedType, makeSource } from "contentlayer2/source-files";
+import remarkGfm from "remark-gfm";
+
+type HastNode = { type: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
+
+/** Wrap Markdown tables so wide ones scroll inside the article on phones. */
+function rehypeArticleTables() {
+  const visit = (node: HastNode) => {
+    node.children = node.children?.map((child) => {
+      visit(child);
+      if (child.type !== "element" || child.tagName !== "table") return child;
+      return {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["article-table"], tabIndex: 0, role: "region", ariaLabel: "Table" },
+        children: [child],
+      };
+    });
+  };
+  return visit;
+}
 
 const Chapter = defineNestedType(() => ({
   name: "Chapter",
@@ -210,4 +230,9 @@ export const FreeRecipe = defineDocumentType(() => ({
 export default makeSource({
   contentDirPath: "content",
   documentTypes: [Book, RecipeTeaser, Story, FieldNote, PantryEntry, Testimonial, FreeRecipe],
+  mdx: {
+    // singleTilde off: "~200g" means "about", not strikethrough.
+    remarkPlugins: [[remarkGfm, { singleTilde: false }]],
+    rehypePlugins: [rehypeArticleTables],
+  },
 });

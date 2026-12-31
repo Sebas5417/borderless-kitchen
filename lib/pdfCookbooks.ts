@@ -12,7 +12,7 @@ export const PDF_COOKBOOKS = [
   },
   {
     "id": "korean-mexican-fusion",
-    "preview": "/samples/korean-mexican-fusion-preview-2026-11-03-v1.pdf",
+    "preview": "/samples/korean-mexican-fusion-preview-2026-12-21-v2.pdf",
     "contentsImage": "/images/samples/korean-mexican-fusion-contents-2026-11-03-v1.webp",
     "title": "Korean-Mexican Fusion: 20 Weeknight Recipes",
     "price": "$3.99",
@@ -23,12 +23,12 @@ export const PDF_COOKBOOKS = [
   },
   {
     "id": "the-japanese-pantry",
-    "preview": "/samples/the-japanese-pantry-preview-2026-11-03-v1.pdf",
+    "preview": "/samples/the-japanese-pantry-preview-2026-12-21-v2.pdf",
     "contentsImage": "/images/samples/the-japanese-pantry-contents-2026-11-03-v1.webp",
     "title": "The Japanese Pantry: 25 Essential Ingredients",
     "price": "$3.49",
     "pages": 36,
-    "summary": "A 36-page PDF reference to 25 Japanese pantry ingredients, their uses, and substitutions.",
+    "summary": "A 36-page PDF with uses and substitutions for 21 Japanese pantry ingredients, plus 4 bonus Korean entries.",
     "cover": "/images/short-the-japanese-pantry.png",
     "href": "https://facelesschannel.gumroad.com/l/japanese-pantry-guide"
   },

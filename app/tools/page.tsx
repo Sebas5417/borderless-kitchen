@@ -20,6 +20,7 @@ const tools = [
 ];
 
 const guides = [
+  { href: "/coffee-tasting-card.html", title: "Which coffee would you brew again?", detail: "Try two cups blind, record your favourite and compare the cost per brew. Print a scorecard for your next tasting." },
   { href: "/journal/pasta-fresh-dried-and-the-science-of-al-dente", title: "Make fresh pasta by hand", detail: "Use a basic flour-and-egg dough, then roll and cut it by hand." },
   { href: "/journal/one-batch-dashi-risotto-miso-soup", title: "One batch of dashi, two dinners", detail: "Portion kombu and bonito stock for risotto and miso soup." },
   { href: "/journal/how-to-choose-gochujang-for-glazes", title: "Choose gochujang for a glaze", detail: "Compare paste and sauce, read the heat label and adjust consistency." },
@@ -61,7 +62,7 @@ export default function ToolsPage() {
             Measure your cupboard and lunch bag, count how many containers you need, and compare sets by cost per container you’ll use.
           </p>
           <PdfOfferLink
-            href="/downloads/container-shopping-kit-2026-12-11-v1.pdf"
+            href="/downloads/2026-12-21_container-shopping-kit-v2.pdf"
             download="borderless-kitchen-container-shopping-kit.pdf"
             productId="container-shopping-kit"
             placement="tools-container-shopping-kit"

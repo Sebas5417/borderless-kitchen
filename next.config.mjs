@@ -32,6 +32,21 @@ const nextConfig = {
   async redirects() {
     return [
       /**
+       * Removed pantry entries that Google still reports as 404 (Search
+       * Console, Dec 2026). Only the two whose question is answered elsewhere
+       * are redirected; sugar, yogurt, buttermilk and fruit-puree stay 404.
+       */
+      {
+        source: "/culture/gelatin-powder",
+        destination: "/journal/gelatin-panna-cotta-and-the-science-of-setting",
+        permanent: true,
+      },
+      {
+        source: "/culture/agar-agar",
+        destination: "/journal/gelatin-panna-cotta-and-the-science-of-setting",
+        permanent: true,
+      },
+      /**
        * Duplicate free recipes consolidated 2026-09-06. Fifteen dishes were
        * published two or three times under the same title at 250-600 words each
        * (3x doenjang jjigae, 3x tamagoyaki, 2x chawanmushi, ...). The longest

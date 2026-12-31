@@ -82,6 +82,19 @@ export default function PrintablesPage() {
       </section>
 
       {/* The list */}
+      <section aria-label="Color at the kitchen table" className="pb-10">
+        <Container>
+          <div className="rounded-2xl border border-hairline bg-paper p-6">
+            <h2 className="font-display text-2xl text-ink">A little color at the kitchen table</h2>
+            <p className="mt-2 max-w-prose font-body text-ink">Start with a rabbit at tea, a sunflower garden or a snowy cabin. Try a page online or print one for later.</p>
+            <div className="mt-4 flex flex-wrap gap-5 font-ui font-semibold text-ink">
+              <a className="underline underline-offset-4" href="https://sebastian-dri-books.vercel.app/coloring-books/free-coloring-pages/?utm_source=borderless_kitchen&utm_medium=referral&utm_campaign=tea_break&utm_content=printables#bunny">Color 12 free pages</a>
+              <a className="underline underline-offset-4" href="https://sebastian-dri-books.vercel.app/coloring-books/?utm_source=borderless_kitchen&utm_medium=referral&utm_campaign=tea_break&utm_content=printables_catalog">Browse all 10 coloring books</a>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       <section className="pb-8">
         <Container>
           <ul className="grid grid-cols-1 md:grid-cols-2 gap-px bg-hairline border border-hairline">
