@@ -9,7 +9,6 @@ import {
   COLORING_ASSET_PATH as downloadRoot,
   COLORING_SAMPLER_PATH as route,
   coloringBookPath,
-  coloringBooks as books,
 } from "@/lib/coloringBooks";
 import { SamplerDownload } from "../little-harbor/SamplerDownload";
 
