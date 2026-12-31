@@ -1,3 +1,6 @@
+import { storyModifiedAt } from "@/lib/contentDates";
+import { PdfCookbooks } from "@/components/cta/PdfCookbooks";
+import { JOURNAL_PDF_CTA_TOPIC } from "@/lib/journalPdfCtaTopics";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,8 +8,12 @@ import { notFound } from "next/navigation";
 import { allStories, allPantryEntries, allFreeRecipes } from "contentlayer/generated";
 import { relatedRecipesFor } from "@/lib/relatedRecipes";
 import { relatedStoriesFor } from "@/lib/relatedStories";
+import { shoppableIngredientsFor } from "@/lib/storyPantry";
+import { ArticleAffiliateNotice, ShopPantry } from "@/components/cta/ShopPantry";
+import { GuideCallout } from "@/components/cta/GuideCallout";
+import { guidesFor } from "@/lib/storyGuides";
 import { breadcrumbJson } from "@/lib/breadcrumbSchema";
-import { fitTitle, fitDescription } from "@/lib/seoMeta";
+import { snippetTitle, fitTitle, fitDescription } from "@/lib/seoMeta";
 import { Container } from "@/components/layout/Container";
 import { ProseLayout } from "@/components/editorial/ProseLayout";
 import { MDXContent } from "@/components/MDXContent";
@@ -28,7 +35,7 @@ export async function generateMetadata({
   const story = allStories.find((s) => s.slug === slug);
   if (!story) return {};
   return {
-    title: fitTitle((story.metaTitle ?? story.title).replace(/\s*\|\s*Borderless Kitchen\s*$/i, "")),
+    title: fitTitle(snippetTitle(story.title, story.metaTitle)),
     description: fitDescription(story.metaDescription ?? story.dek),
     alternates: { canonical: `/journal/${story.slug}` },
     twitter: { card: "summary_large_image", title: story.title, description: fitDescription(story.metaDescription ?? story.dek), images: story.heroImageSrc ? [story.heroImageSrc] : [] },
@@ -38,12 +45,14 @@ export async function generateMetadata({
       type: "article",
       url: `/journal/${story.slug}`,
       publishedTime: story.date,
+      modifiedTime: storyModifiedAt(story),
       images: story.heroImageSrc ? [{ url: story.heroImageSrc }] : [],
     },
   };
 }
 
-import { TMT_AMAZON, SMMC_AMAZON } from "@/lib/amazon";
+import { bookFor, SMMC_AMAZON } from "@/lib/amazon";
+import { priceLine } from "@/lib/bookPrices";
 
 export default async function JournalEntryPage({
   params,
@@ -69,11 +78,27 @@ export default async function JournalEntryPage({
   // Three related journal entries (2026-09-06): stories linked recipes and
   // pantry terms but never each other; 7 of 8 buying guides had no inbound links.
   const relatedStories = relatedStoriesFor(story, allStories, 3);
+  // Stories that already link products inline (buying guides) keep their own
+  // links; everything else gets the ingredients it cooks with (2026-10-09).
+  const hasInlineProductLinks = story.body.raw.includes("tag=borderlesskitchen-20");
+  const shopIngredients = hasInlineProductLinks
+    ? []
+    : shoppableIngredientsFor(story.body.raw, allPantryEntries);
+  // Buying guides this story's own text points at (2026-10-14).
+  const publishedBySlug = new Map(
+    sorted.filter((s) => new Date(s.date) <= new Date()).map((s) => [s.slug, s]),
+  );
+  const guideLinks = guidesFor(story.body.raw, story.slug)
+    .map((g) => publishedBySlug.get(g))
+    .filter((g): g is (typeof sorted)[number] => Boolean(g))
+    .map((g) => ({ slug: g.slug, title: g.title }));
 
-  const isKoreanThemed = story.themes?.includes("korean-cooking") ?? false;
-  const bookCta = isKoreanThemed
-    ? { href: SMMC_AMAZON, label: "Get Seoul Meets Mexico City on Amazon" }
-    : { href: TMT_AMAZON, label: "Get Tokyo Meets Tuscany on Amazon" };
+  const book = bookFor(story.themes, story.slug, story.title);
+  const bookPriceLine = priceLine(book.href === SMMC_AMAZON ? "smmc" : "tmt");
+  const bookCta = { href: book.href, label: `Get ${book.title} on Amazon` };
+
+  const closesWithPdfOffer = story.slug === "korean-side-dishes-easy-banchan-recipes";
+  const pdfOffer = <PdfCookbooks placement={`journal-${story.slug}`} topic={JOURNAL_PDF_CTA_TOPIC[story.slug] ?? story.slug} />;
 
   const formattedDate = new Date(story.date).toLocaleDateString("en-US", {
     month: "long",
@@ -93,10 +118,10 @@ export default async function JournalEntryPage({
       url: "https://borderlesskitchenseries.com",
     },
     datePublished: story.date,
-    dateModified: story.date,
+    dateModified: storyModifiedAt(story),
     mainEntityOfPage: `https://borderlesskitchenseries.com/journal/${story.slug}`,
     ...(story.heroImageSrc
-      ? { image: `https://borderlesskitchenseries.com${story.heroImageSrc}` }
+      ? { image: new URL(story.heroImageSrc, "https://borderlesskitchenseries.com").href }
       : {}),
   };
 
@@ -164,6 +189,7 @@ export default async function JournalEntryPage({
       {/* Body */}
       <article className="py-16 md:py-24">
         <Container>
+          <ArticleAffiliateNotice body={story.body.raw} />
           <ProseLayout>
             <MDXContent
               code={story.body.code}
@@ -172,20 +198,11 @@ export default async function JournalEntryPage({
             />
           </ProseLayout>
 
-          {/* In-body affiliate disclosure, for the 13 posts that link products
-              inside the prose. The book CTA below carries its own disclosure via
-              AmazonCTA, which covers every page. */}
-          {story.body.raw.includes("tag=borderlesskitchen-20") ? (
-            <div className="max-w-prose mx-auto mt-12 pt-6 border-t border-hairline">
-              <p className="font-ui text-sm leading-relaxed text-ink/60">
-                Borderless Kitchen is a participant in the Amazon Services LLC
-                Associates Program. As an Amazon Associate we earn from qualifying
-                purchases. Product links on this page are affiliate links &mdash; they
-                cost you nothing extra, and we only recommend equipment and
-                ingredients we would tell a friend to buy.
-              </p>
-            </div>
-          ) : null}
+          {/* Shop the pantry (2026-10-09) */}
+          <ShopPantry ingredients={shopIngredients} />
+
+          <GuideCallout guides={guideLinks} />
+          {!closesWithPdfOffer && pdfOffer}
 
           {/* Pantry cross-links */}
           {pantryRefs.length > 0 ? (
@@ -260,16 +277,19 @@ export default async function JournalEntryPage({
             </div>
           ) : null}
 
-          {/* Book CTA */}
-          <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
-            <p className="font-display italic text-display-3 text-ink/60 mb-6 leading-tight">
-              The full recipes live in the book.
-            </p>
-            <AmazonCTA href={bookCta.href} label={bookCta.label} />
-            <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
-              Paperback $19.99 · Kindle $9.99
-            </p>
-          </div>
+          {closesWithPdfOffer ? (
+            pdfOffer
+          ) : (
+            <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
+              <p className="font-display italic text-display-3 text-ink/60 mb-6 leading-tight">
+                The full recipes live in the book.
+              </p>
+              <AmazonCTA href={bookCta.href} label={bookCta.label} />
+              <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
+                {bookPriceLine}
+              </p>
+            </div>
+          )}
 
           <NextPrevious
             prev={prev ? { slug: prev.slug, title: prev.title } : undefined}

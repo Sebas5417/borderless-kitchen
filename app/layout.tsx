@@ -1,31 +1,40 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { AffiliateClickTracker } from "@/components/analytics/AffiliateClickTracker";
 import Script from "next/script";
-import { Playfair_Display, Montserrat, Lato } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import "./fonts/fonts.css";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-display.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/playfair-display-italic.woff2", weight: "400 700", style: "italic" },
+  ],
+  variable: "--font-display-latin",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ui",
+const montserrat = localFont({
+  src: "./fonts/montserrat.woff2",
+  weight: "400 600",
+  style: "normal",
+  variable: "--font-ui-latin",
   display: "swap",
+  adjustFontFallback: false,
 });
 
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-body",
+const lato = localFont({
+  src: [
+    { path: "./fonts/lato-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/lato-bold.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-body-latin",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const siteUrl =
@@ -49,8 +58,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${siteUrl}/images/banner-carousel-1.png`,
-        width: 1200,
-        height: 630,
+        width: 2172,
+        height: 724,
         alt: "Borderless Kitchen — cross-cultural cookbook series",
       },
     ],
@@ -59,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Borderless Kitchen — Cookbooks Across Cultures",
     description:
-      "A cookbook series by Sebastian Dri. Vol. I: Tokyo Meets Tuscany — thirty fusion recipes between Italian and Japanese kitchens.",
+      "Explore Tokyo Meets Tuscany and Seoul Meets Mexico City: Japanese–Italian and Korean–Mexican cookbooks by Sebastian Dri.",
     images: [`${siteUrl}/images/banner-carousel-1.png`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
@@ -140,6 +149,7 @@ gtag('config', 'G-0CL174TRRL');`}
         <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
         <SiteFooter />
         <Analytics />
+        <AffiliateClickTracker />
       </body>
     </html>
   );

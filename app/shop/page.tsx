@@ -1,16 +1,19 @@
+import { PdfCookbooks } from "@/components/cta/PdfCookbooks";
+import { AffiliateLink } from "@/components/cta/AffiliateLink";
 import type { Metadata } from "next";
 import { directProductUrl } from "@/lib/affiliateProducts";
 import Link from "next/link";
 import { TMT_AMAZON } from "@/lib/amazon";
+import { GUMROAD_PLAYBOOK, GUMROAD_WORKBOOK_URL } from "@/lib/gumroad";
 import { Container } from "@/components/layout/Container";
 import { PageHero } from "@/components/editorial/PageHero";
 import { FadeRise } from "@/components/motion/FadeRise";
 
 export const metadata: Metadata = {
-  title: "The Pantry",
+  title: "Japanese, Korean & Italian Pantry Essentials",
   alternates: { canonical: "/shop" },
   description:
-    "The Japanese and Italian pantry ingredients behind every recipe in the Borderless Kitchen series — with sourcing notes and where to find them.",
+    "Japanese, Korean, and Italian pantry essentials: miso, shoyu, mirin, gochujang, pecorino, recipe uses, and where to buy.",
   openGraph: { ...({
     title: "The Borderless Kitchen Pantry",
     description:
@@ -25,8 +28,8 @@ export const metadata: Metadata = {
         alt: "Tokyo Meets Tuscany — the pantry behind the book",
       },
     ],
-  }), title: "The Pantry", description: "The Japanese and Italian pantry ingredients behind every recipe in the Borderless Kitchen series — with sourcing notes and where to find them.", url: "/shop" },
-  twitter: { ...({ card: "summary_large_image", images: ["/images/tmt-cover.jpg"] }), title: "The Pantry", description: "The Japanese and Italian pantry ingredients behind every recipe in the Borderless Kitchen series — with sourcing notes and where to find them.", card: "summary_large_image" },
+  }), title: "Japanese, Korean & Italian Pantry Essentials", description: "Japanese, Korean, and Italian pantry essentials: miso, shoyu, mirin, gochujang, pecorino, recipe uses, and where to buy.", url: "/shop" },
+  twitter: { ...({ card: "summary_large_image", images: ["/images/tmt-cover.jpg"] }), title: "Japanese, Korean & Italian Pantry Essentials", description: "Japanese, Korean, and Italian pantry essentials: miso, shoyu, mirin, gochujang, pecorino, recipe uses, and where to buy.", card: "summary_large_image" },
 
 };
 
@@ -50,7 +53,7 @@ const JAPANESE_PANTRY = [
     name: "Katsuobushi (Bonito Flakes)",
     brand: "Marutomo",
     note:
-      "The inosinate source in dashi. When combined with kombu's glutamate, umami perception multiplies 6–8x. Also used as a finish on vegetables and tofu.",
+      "The inosinate source in dashi. Combined with kombu's glutamate, it makes umami taste far stronger than either alone (up to about eightfold in lab taste tests). Also used as a finish on vegetables and tofu.",
     use: "Dashi, Tonkotsu Cacio e Pepe, Dashi Risotto",
   },
   {
@@ -69,17 +72,11 @@ const JAPANESE_PANTRY = [
   },
   {
     name: "Mirin (Sweet Rice Wine)",
-    brand: "Kikkoman Hon Mirin",
+    brand: "Takara Hon Mirin",
+    asin: "B07DD7H4G8",
     note:
       "The Japanese equivalent of Marsala — sweet, alcoholic, fermented rice. Use to deglaze where the recipe calls for white wine when you want a sweeter, less tannic result. Essential in tiramisu matcha soak.",
     use: "Matcha tiramisu, glazes, braises",
-  },
-  {
-    name: "Gochujang (Korean Chili Paste)",
-    brand: "Haechandle",
-    note:
-      "Fermented chili paste — heat plus umami plus sweetness. The Korean equivalent of Calabrian chili paste plus miso, combined. The ingredient behind both Korean-Mexican and Korean-Italian crossovers.",
-    use: "Gochujang Short Rib Taco, Gochujang Crema, Kimchi Quesadilla",
   },
   {
     name: "Rice Wine Vinegar",
@@ -102,7 +99,7 @@ const ITALIAN_PANTRY = [
     name: "Pecorino Romano (DOP)",
     brand: "Fulvi",
     note:
-      "Not Parmigiano. Sharper, saltier, higher in glutamates relative to its age. The correct cheese for carbonara, cacio e pepe, and amatriciana. When combining with miso, reduce salt everywhere else.",
+      "Not Parmigiano. Sheep's milk, sharper and saltier. The correct cheese for carbonara, cacio e pepe, and amatriciana. When combining with miso, reduce salt everywhere else.",
     use: "Ramen alla Carbonara, Miso Cacio e Pepe",
   },
   {
@@ -113,7 +110,7 @@ const ITALIAN_PANTRY = [
     use: "Ramen alla Carbonara, all carbonara variants",
   },
   {
-    name: "Calabrian Chili in Oil (Nduja paste or whole)",
+    name: "Calabrian Chili Paste (Crushed Chilies in Oil)",
     brand: "Tutto Calabria",
     note:
       "The Italian equivalent of gochujang in the chili function — fruity, oily, moderately hot. Does not have gochujang's fermented depth but has a better fat-delivery mechanism (already in oil). Use in pasta, pizza, marinades.",
@@ -130,6 +127,14 @@ const ITALIAN_PANTRY = [
 
 
 const KOREAN_PANTRY = [
+  {
+    name: "Gochujang (Korean Chili Paste)",
+    brand: "Haechandle",
+    asin: "B00IK3II4W",
+    note:
+      "Fermented chili paste — heat plus umami plus sweetness. The Korean equivalent of Calabrian chili paste plus miso, combined. The ingredient behind both Korean-Mexican and Korean-Italian crossovers.",
+    use: "Gochujang Short Rib Taco, Gochujang Crema, Kimchi Quesadilla",
+  },
   {
     name: "Gochugaru (Korean Red Pepper Flakes)",
     brand: "Taekyung",
@@ -148,7 +153,7 @@ const KOREAN_PANTRY = [
     name: "Fish Sauce (Vietnamese or Thai)",
     brand: "Red Boat",
     note:
-      "The invisible umami intensifier across Korean, Thai, and Mexican coastal cooking. Red Boat is the premium standard — 40°N barrels, two-ingredient product (fish + salt). Used in kimchi paste, Korean soups, and anywhere you want savory depth without fishiness.",
+      "The invisible umami intensifier across Korean, Thai, and Mexican coastal cooking. Red Boat is the premium standard: just anchovy and salt, and the 40°N on the label is its protein (nitrogen) grade, not a barrel. Used in kimchi paste, Korean soups, and anywhere you want savory depth without fishiness.",
     use: "Kimchi, doenjang jjigae, Korean braising liquid",
   },
   {
@@ -184,6 +189,46 @@ const EQUIPMENT = [
   },
 ];
 
+interface DigitalItem {
+  name: string;
+  format: string;
+  note: string;
+  cta: string;
+  href: string | null;
+}
+
+/**
+ * Our own Gumroad products. Items with no URL yet are hidden.
+ * Deliberately no KDP book PDFs here: a KDP Select ebook must be exclusive to
+ * Amazon, so a Gumroad edition of TMT/SMMC is only safe if neither is enrolled.
+ */
+const DIGITAL: DigitalItem[] = [
+  {
+    name: "The Fusion Kitchen Workbook",
+    format: "PDF · 24 pages · printable",
+    note:
+      "The free 5-day mini-course as a printable workbook: five lessons and recipes, a fusion pantry shopping list, a substitution chart and a one-week cooking plan.",
+    cta: "Get the workbook",
+    href: GUMROAD_WORKBOOK_URL,
+  },
+  {
+    name: "The Fusion Flavor Playbook",
+    format: "PDF · View price on Gumroad",
+    note:
+      "The pairing logic on its own: which ingredients swap for which across cuisines, and why it works.",
+    cta: "Get the playbook",
+    href: GUMROAD_PLAYBOOK + "?utm_source=borderlesskitchenseries&utm_medium=referral&utm_campaign=playbook&utm_content=shop-printable-guides",
+  },
+  {
+    name: "Kitchen Printables",
+    format: "Fillable PDFs · on Etsy",
+    note:
+      "Planners for the logistics half of cooking: the week, the batch, the dinner party, and the holiday oven.",
+    cta: "See the printables",
+    href: "/printables",
+  },
+];
+
 interface PantryItem {
   name: string;
   brand: string;
@@ -212,14 +257,16 @@ function PantryCard({ item }: { item: PantryItem }) {
           </p>
         </div>
         <div className="shrink-0">
-          {productUrl ? <a
+          {productUrl ? <AffiliateLink
             href={productUrl}
+            merchant="amazon"
+            placement="pantry-card"
             target="_blank"
             rel="noopener noreferrer sponsored"
             className="inline-block font-ui text-eyebrow uppercase text-ink border border-ink/30 px-5 py-2.5 hover:border-vermillion hover:text-vermillion transition-colors duration-300"
           >
             View product on Amazon →
-          </a> : null}
+          </AffiliateLink> : null}
         </div>
       </div>
     </div>
@@ -231,12 +278,41 @@ export default function ShopPage() {
     <>
       <PageHero
         eyebrow="The Pantry"
-        headline="What to stock before you cook."
-        dek="The Japanese and Italian ingredients behind every recipe in the Borderless Kitchen series — what each one does and where to find it."
+        headline="Japanese, Korean & Italian pantry essentials."
+        dek="Ingredient-by-ingredient guide to Japanese, Korean, and Italian pantry staples: what they do, recipe uses, and where to find them."
         src="/images/banner-culture.png"
         alt="The Borderless Kitchen pantry — key ingredients from Japanese and Italian cooking traditions."
       />
 
+      <section id="shop-by-what-you-cook" aria-labelledby="shop-by-what-you-cook-title" className="scroll-mt-24 border-y border-hairline bg-paper py-9">
+        <Container>
+          <h2 id="shop-by-what-you-cook-title" className="font-display text-display-3 text-ink">
+            Shop for what you cook
+          </h2>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            <li className="border border-hairline p-5">
+              <Link href="/journal/best-japanese-knives-for-home-cooks" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+                Choose a chef&rsquo;s knife
+              </Link>
+              <p className="mt-2 font-body text-ink/75">Compare blade length and handle shape against the board and prep space you already have.</p>
+            </li>
+            <li className="border border-hairline p-5">
+              <Link href="/journal/which-rice-cakes-to-buy-for-tteokbokki" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+                Shop once for three rice-cake dinners
+              </Link>
+              <p className="mt-2 font-body text-ink/75">Pick a rice-cake shape and take the free shopping card to the grocery store.</p>
+            </li>
+            <li className="border border-hairline p-5">
+              <Link href="/journal/cookbook-christmas-gift-ideas" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+                Give a cookbook
+              </Link>
+              <p className="mt-2 font-body text-ink/75">Choose by the first dinner they would cook and try a sample recipe before buying.</p>
+            </li>
+          </ul>
+          <p className="mt-5 font-body text-sm text-ink/70">Some guides include paid links. Check the seller for current pricing and availability.</p>
+        </Container>
+      </section>
+      <PdfCookbooks placement="shop" />
       <section className="py-16 md:py-24">
         <Container>
           <FadeRise>
@@ -259,8 +335,8 @@ export default function ShopPage() {
                 Japanese Pantry
               </h2>
               <p className="font-body text-lg text-ink/60 mb-8 max-w-prose">
-                The eight ingredients that unlock both cuisines. Stock these
-                and you can make any recipe in Tokyo Meets Tuscany.
+                The Japanese ingredients behind Tokyo Meets Tuscany. Stock these
+                and you can cook most of the book.
               </p>
               {JAPANESE_PANTRY.map((item) => (
                 <PantryCard key={item.name} item={item} />
@@ -268,7 +344,7 @@ export default function ShopPage() {
             </div>
 
             {/* Korean pantry */}
-            <div className="mb-16">
+            <div id="korean-pantry" className="mb-16 scroll-mt-24">
               <h2 className="font-display text-display-2 text-ink mb-2">
                 Korean Pantry
               </h2>
@@ -306,6 +382,42 @@ export default function ShopPage() {
               </p>
               {EQUIPMENT.map((item) => (
                 <PantryCard key={item.name} item={item} />
+              ))}
+            </div>
+
+            {/* Digital editions (Gumroad) */}
+            <div className="mb-16">
+              <h2 className="font-display text-display-2 text-ink mb-2">
+                Printable Guides
+              </h2>
+              <p className="font-body text-lg text-ink/60 mb-8 max-w-prose">
+                Our own PDFs, sold directly. Instant download, print or read on a tablet.
+              </p>
+              {DIGITAL.filter((d): d is DigitalItem & { href: string } => !!d.href).map((d) => (
+                <div key={d.name} className="border-b border-hairline py-8">
+                  <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
+                    <div className="flex-1">
+                      <h3 className="font-display text-xl text-ink leading-tight mb-1">
+                        {d.name}
+                      </h3>
+                      <p className="font-ui text-eyebrow uppercase text-ink/40 mb-3">
+                        {d.format}
+                      </p>
+                      <p className="font-body text-base text-ink/70 leading-relaxed">
+                        {d.note}
+                      </p>
+                    </div>
+                    <div className="shrink-0">
+                      <a
+                        href={d.href}
+                        {...(d.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="inline-block font-ui text-eyebrow uppercase text-paper bg-ink px-5 py-2.5 hover:bg-vermillion transition-colors duration-300"
+                      >
+                        {d.cta} →
+                      </a>
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
 

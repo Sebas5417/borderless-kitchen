@@ -1,3 +1,5 @@
+import PdfBookPage, { pdfBookMetadata } from "@/components/editorial/PdfBookPage";
+import { PDF_COOKBOOKS } from "@/lib/pdfCookbooks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,10 +15,11 @@ import { FadeRise } from "@/components/motion/FadeRise";
 import { EmailCaptureCTA } from "@/components/cta/EmailCaptureCTA";
 
 import { TMT_AMAZON, SMMC_AMAZON } from "@/lib/amazon";
+import { BOOK_PRICES, priceLine } from "@/lib/bookPrices";
 import { breadcrumbJson } from "@/lib/breadcrumbSchema";
 
 export async function generateStaticParams() {
-  return allBooks.map((book) => ({ slug: book.slug }));
+  return [...allBooks.map((book) => ({ slug: book.slug })), ...PDF_COOKBOOKS.map(book => ({ slug: book.id }))];
 }
 
 /**
@@ -34,6 +37,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  if (PDF_COOKBOOKS.some(book => book.id === slug)) return pdfBookMetadata({ params });
   const book = allBooks.find((b) => b.slug === slug);
   if (!book) return {};
   const canonical = CANONICAL_OVERRIDES[book.slug] ?? `/books/${book.slug}`;
@@ -60,20 +64,22 @@ export default async function BookPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (PDF_COOKBOOKS.some(book => book.id === slug)) return PdfBookPage({ params });
   const book = allBooks.find((b) => b.slug === slug);
   if (!book) notFound();
 
   // Verified against the KDP interior + live Amazon listing (2026-07-26):
-  // 30 recipes, 6 master sauces, 90 pages, paperback $19.99 / Kindle $9.99.
+  // 30 recipes, 6 master sauces, 90 pages. Prices live in lib/bookPrices.ts.
   const isTmt = book.slug === "tokyo-meets-tuscany";
   const isSmmc = book.slug === "seoul-meets-mexico-city";
 
   // SMMC paperback went live 2026-08-11 (ASIN B0HDRBMLPT) — both formats
-  // available now, same pricing as TMT.
+  // available now.
   const amazonUrl =
     book.status === "available" ? (isSmmc ? SMMC_AMAZON : TMT_AMAZON) : null;
-  const priceLine = "Paperback $19.99 · Kindle $9.99";
-  const schemaPrice = "19.99";
+  const bookKey = isSmmc ? "smmc" : "tmt";
+  const bookPriceLine = priceLine(bookKey);
+  const schemaPrice = BOOK_PRICES[bookKey]?.paperback;
 
   const allTeasers = allRecipeTeasers.filter((r) => r.bookSlug === book.slug);
   const bookSchema = {
@@ -107,14 +113,18 @@ export default async function BookPage({
     ...(amazonUrl
       ? {
           url: `https://borderlesskitchenseries.com${CANONICAL_OVERRIDES[book.slug] ?? `/books/${book.slug}`}`,
-          offers: {
-            "@type": "Offer",
-            url: amazonUrl,
-            priceCurrency: "USD",
-            price: schemaPrice,
-            availability: "https://schema.org/InStock",
-            seller: { "@type": "Organization", name: "Amazon" },
-          },
+          ...(schemaPrice
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  url: amazonUrl,
+                  priceCurrency: "USD",
+                  price: schemaPrice,
+                  availability: "https://schema.org/InStock",
+                  seller: { "@type": "Organization", name: "Amazon" },
+                }
+              }
+            : {}),
         }
       : {}),
     ...(book.coverImageSrc
@@ -198,7 +208,7 @@ export default async function BookPage({
               <div className="mt-10">
                 <AmazonCTA href={amazonUrl} label={`Buy ${book.title} on Amazon`} />
                 <p className="font-ui text-eyebrow uppercase text-ink/40 mt-3">
-                  {priceLine}
+                  {bookPriceLine}
                 </p>
               </div>
             ) : (
@@ -279,7 +289,7 @@ export default async function BookPage({
               </p>
               <AmazonCTA href={amazonUrl} label={`Buy ${book.title} on Amazon`} />
               <p className="font-ui text-eyebrow uppercase text-ink/40 mt-4">
-                {priceLine}
+                {bookPriceLine}
               </p>
             </div>
           ) : null}

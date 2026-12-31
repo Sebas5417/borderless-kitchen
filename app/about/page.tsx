@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 import { TMT_AMAZON } from "@/lib/amazon";
+import { priceLine } from "@/lib/bookPrices";
 
 export default function AboutPage() {
   return (
@@ -135,7 +136,7 @@ export default function AboutPage() {
                   <div className="pt-4">
                     <AmazonCTA href={TMT_AMAZON} label="Get Vol. I on Amazon" />
                     <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
-                      Paperback $19.99 · Kindle $9.99
+                      {priceLine("tmt")}
                     </p>
                   </div>
                 </div>

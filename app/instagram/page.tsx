@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { PdfCookbooks } from "@/components/cta/PdfCookbooks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TMT_AMAZON, SMMC_AMAZON } from "@/lib/amazon";
@@ -5,6 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { FadeRise } from "@/components/motion/FadeRise";
 import { SubscribeForm } from "@/components/forms/SubscribeForm";
 import { AmazonCTA } from "@/components/cta/AmazonCTA";
+import { GUMROAD_SMMC, GUMROAD_PLAYBOOK } from "@/lib/gumroad";
 
 /**
  * The landing page for @_borderlesskitchen traffic.
@@ -18,14 +21,12 @@ import { AmazonCTA } from "@/components/cta/AmazonCTA";
  * letting Google index it would just split the ranking signal.
  */
 export const metadata: Metadata = {
-  title: "Welcome from Instagram — Your Free Fusion Recipe Pack",
+  title: "Your Free Fusion Recipe Pack",
   description:
     "The three fusion recipes we promised, plus both Borderless Kitchen cookbooks — Tokyo Meets Tuscany and Seoul Meets Mexico City.",
   robots: { index: false, follow: true },
 };
 
-const GUMROAD_SMMC = "https://facelesschannel.gumroad.com/l/dqnqe";
-const GUMROAD_PLAYBOOK = "https://facelesschannel.gumroad.com/l/uycpjs";
 
 const STARTER_RECIPES = [
   {
@@ -56,8 +57,34 @@ export default function InstagramPage() {
               Welcome from Instagram
             </p>
             <h1 className="font-display text-display-1 text-paper leading-tight max-w-3xl">
-              Here&rsquo;s the recipe pack.
+              Crispy kimchi quesadillas for two
             </h1>
+            <p className="font-body text-lg text-paper/75 mt-4 max-w-prose">
+              Make the skillet quesadillas from the Reel, with a doenjang dip on the side.
+            </p>
+            <Link href="/kimchi-night" className="inline-flex mt-6 rounded bg-paper px-6 py-3 font-ui font-semibold text-charcoal-deep underline underline-offset-4">
+              Get the free kimchi dinner card
+            </Link>
+            <aside aria-label="Free coloring pages" className="mt-8 max-w-3xl rounded-2xl bg-paper p-5 text-ink sm:flex sm:items-center sm:gap-6">
+              <Image
+                src="/color-break/2026-12-22_1-kettle-v1.jpg"
+                alt="A kettle, teacup and sliced lemon to color"
+                width={1080}
+                height={1350}
+                className="hidden h-auto w-32 rounded-lg sm:block"
+              />
+              <div>
+                <p className="font-display text-2xl leading-tight">While the kettle boils</p>
+                <p className="mt-2 font-body leading-relaxed">Start with the kettle. Tap a color or print the page for your pencils. No sign-up needed.</p>
+                <div className="mt-4 flex flex-wrap items-center gap-4 font-ui font-semibold">
+                  <a href="https://sebastian-dri-books.vercel.app/coloring-books/free-coloring-pages/?utm_source=instagram&utm_medium=organic_social&utm_campaign=tea_break&utm_content=instagram#kettle" className="inline-flex rounded bg-ink px-4 py-3 text-paper">Color 12 free pages</a>
+                  <a href="https://sebastian-dri-books.vercel.app/coloring-books/?utm_source=instagram&utm_medium=organic_social&utm_campaign=tea_break&utm_content=instagram_catalog" className="underline underline-offset-4">Browse all 10 coloring books</a>
+                </div>
+              </div>
+            </aside>
+            <h2 className="font-display text-display-2 text-paper mt-16 leading-tight max-w-3xl">
+              Here&rsquo;s the recipe pack.
+            </h2>
             <p className="font-body text-lg text-paper/75 mt-6 max-w-prose leading-relaxed">
               Three full recipes from the Borderless Kitchen series — ingredients,
               method, the ratios that actually matter. No paywall, no upsell page
@@ -81,6 +108,14 @@ export default function InstagramPage() {
               </p>
             </div>
           </FadeRise>
+        </Container>
+      </section>
+
+      <section aria-label="Kitchen shopping guides" className="border-y border-hairline bg-paper py-6">
+        <Container>
+          <Link href="/shop#shop-by-what-you-cook" className="font-display text-xl text-ink underline underline-offset-4 hover:text-vermillion">
+            Find pantry ingredients, knives and cookbooks
+          </Link>
         </Container>
       </section>
 
@@ -127,6 +162,7 @@ export default function InstagramPage() {
       </section>
 
       {/* ── The books ────────────────────────────────────────────────── */}
+      <PdfCookbooks placement="instagram" />
       <section className="bg-ink text-paper py-16 md:py-24">
         <Container>
           <FadeRise>
@@ -197,7 +233,7 @@ export default function InstagramPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center font-ui text-eyebrow uppercase text-paper/60 border-b border-paper/30 pb-1 hover:text-vermillion hover:border-vermillion transition-colors duration-300"
                   >
-                    Digital edition — $19
+                    Digital edition — view price on Gumroad
                   </a>
                 </div>
               </article>
@@ -224,7 +260,7 @@ export default function InstagramPage() {
                 rel="noopener noreferrer"
                 className="mt-6 md:mt-0 inline-flex shrink-0 items-center font-ui text-eyebrow uppercase text-paper border-b border-paper pb-1 hover:text-vermillion hover:border-vermillion transition-colors duration-300"
               >
-                Get it — $12
+                Get it — view price on Gumroad
               </a>
             </div>
           </FadeRise>

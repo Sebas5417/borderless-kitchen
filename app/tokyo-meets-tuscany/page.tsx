@@ -1,16 +1,18 @@
+import { BookBuyingPanel } from "@/components/cta/BookBuyingPanel";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { TMT_AMAZON } from "@/lib/amazon";
+import { BOOK_PRICES, priceLine } from "@/lib/bookPrices";
 import { Container } from "@/components/layout/Container";
 import { SubscribeForm } from "@/components/forms/SubscribeForm";
 import { SmmcWaitlist } from "@/components/cta/SmmcWaitlist";
 import { FadeRise } from "@/components/motion/FadeRise";
 
 export const metadata: Metadata = {
-  title: "Tokyo Meets Tuscany — Japanese Precision. Italian Comfort.",
+  title: { absolute: "Tokyo Meets Tuscany: Japanese-Italian Cookbook" },
   description:
-    "A modern Japanese–Italian fusion cookbook for weeknight dinners that feel restaurant-level without restaurant prices. Download the free 5-Sauce Pack and get the book on Amazon.",
+    "Explore thirty Japanese-Italian fusion recipes and six master sauces in Tokyo Meets Tuscany by Sebastian Dri. Available in paperback and on Kindle.",
   alternates: { canonical: "/tokyo-meets-tuscany" },
   openGraph: { ...({
     title: "Tokyo Meets Tuscany | Borderless Kitchen",
@@ -21,19 +23,19 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/tmt-cover.jpg",
-        width: 1200,
-        height: 630,
+        width: 1000,
+        height: 1293,
         alt: "Tokyo Meets Tuscany cookbook cover",
       },
     ],
-  }), title: "Tokyo Meets Tuscany — Japanese Precision. Italian Comfort.", description: "A modern Japanese–Italian fusion cookbook for weeknight dinners that feel restaurant-level without restaurant prices. Download the free 5-Sauce Pack and get the book on Amazon.", url: "/tokyo-meets-tuscany" },
-  twitter: { ...({ card: "summary_large_image", images: ["/images/tmt-cover.jpg"] }), title: "Tokyo Meets Tuscany — Japanese Precision. Italian Comfort.", description: "A modern Japanese–Italian fusion cookbook for weeknight dinners that feel restaurant-level without restaurant prices. Download the free 5-Sauce Pack and get the book on Amazon.", card: "summary_large_image" },
+  }), title: "Tokyo Meets Tuscany: Japanese-Italian Cookbook", description: "Explore thirty Japanese-Italian fusion recipes and six master sauces in Tokyo Meets Tuscany by Sebastian Dri. Available in paperback and on Kindle.", url: "/tokyo-meets-tuscany" },
+  twitter: { ...({ card: "summary_large_image", images: ["/images/tmt-cover.jpg"] }), title: "Tokyo Meets Tuscany: Japanese-Italian Cookbook", description: "Explore thirty Japanese-Italian fusion recipes and six master sauces in Tokyo Meets Tuscany by Sebastian Dri. Available in paperback and on Kindle.", card: "summary_large_image" },
 };
 
 const AMAZON_URL = TMT_AMAZON;
 
 // Verified against the KDP interior + live Amazon listing (2026-07-26):
-// 30 recipes, 6 master sauces, 90 pages, paperback $19.99 / Kindle $9.99, ISBN 9798257577871.
+// 30 recipes, 6 master sauces, 90 pages, ISBN 9798257577871.
 const tmtBookSchema = {
   "@context": "https://schema.org",
   "@type": "Book",
@@ -62,14 +64,18 @@ const tmtBookSchema = {
     name: "Borderless Kitchen",
     url: "https://borderlesskitchenseries.com/books",
   },
-  offers: {
-    "@type": "Offer",
-    url: TMT_AMAZON,
-    priceCurrency: "USD",
-    price: "19.99",
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: "Amazon" },
-  },
+  ...(BOOK_PRICES.tmt
+    ? {
+      offers: {
+        "@type": "Offer",
+        url: TMT_AMAZON,
+        priceCurrency: "USD",
+        price: BOOK_PRICES.tmt.paperback,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: "Amazon" },
+      }
+      }
+    : {}),
 };
 
 const RECIPES = [
@@ -120,7 +126,7 @@ export default function TokyoMeetsTuscanyPage() {
               Borderless Kitchen — Vol. I
             </p>
             <h1 className="font-display text-display-1 text-paper leading-tight max-w-3xl mb-6">
-              Japanese precision meets Italian comfort.
+              Tokyo Meets Tuscany
             </h1>
             <p className="font-body text-xl text-paper/75 max-w-2xl leading-relaxed mb-10">
               A Japanese–Italian fusion cookbook for weeknight dinners that
@@ -143,11 +149,13 @@ export default function TokyoMeetsTuscanyPage() {
               </a>
             </div>
             <p className="font-ui text-xs text-paper/40 mt-4">
-              Paperback $19.99 · Kindle $9.99
+              {priceLine("tmt")}
             </p>
           </FadeRise>
         </Container>
       </section>
+
+      <BookBuyingPanel bookId="tmt" />
 
       {/* Philosophy strip */}
       <section className="bg-vermillion py-5">
@@ -251,6 +259,27 @@ export default function TokyoMeetsTuscanyPage() {
         </Container>
       </section>
 
+      <section aria-labelledby="tmt-kit-heading" className="border-y border-ink/10 bg-paper py-12">
+        <Container>
+          <div className="max-w-prose">
+            <h2 id="tmt-kit-heading" className="font-display text-3xl text-ink">
+              Will your lunch box fit your bag?
+            </h2>
+            <p className="mt-3 font-body text-base text-ink/70">
+              Packing leftovers from Tokyo Meets Tuscany? The free Container Shopping Kit
+              helps you measure your bag and compare it with the outside of a lidded
+              container. It is available separately from the cookbook.
+            </p>
+            <Link
+              href="/tools#container-shopping-kit"
+              className="mt-4 inline-flex min-h-[44px] items-center font-ui font-semibold text-ink underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Get the free Container Shopping Kit
+            </Link>
+          </div>
+        </Container>
+      </section>
+
       {/* Food image break */}
       <section className="relative h-64 md:h-96 overflow-hidden">
         <Image
@@ -316,7 +345,7 @@ export default function TokyoMeetsTuscanyPage() {
                   Tokyo Meets Tuscany on Amazon →
                 </a>
                 <p className="font-ui text-xs text-ink/40 mt-3">
-                  Paperback $19.99 · Kindle $9.99
+                  {priceLine("tmt")}
                 </p>
               </div>
             </div>

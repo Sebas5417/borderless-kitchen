@@ -1,16 +1,19 @@
+import { PdfOfferLink } from "@/components/cta/PdfOfferLink";
+import { BookBuyingPanel } from "@/components/cta/BookBuyingPanel";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { TMT_AMAZON, SMMC_AMAZON } from "@/lib/amazon";
+import { BOOK_PRICES } from "@/lib/bookPrices";
 import { Container } from "@/components/layout/Container";
 import { FadeRise } from "@/components/motion/FadeRise";
 import { EmailCaptureCTA } from "@/components/cta/EmailCaptureCTA";
 import { AmazonCTA } from "@/components/cta/AmazonCTA";
 
 export const metadata: Metadata = {
-  title: "Seoul Meets Mexico City — Vol. II, Out Now on Amazon",
+  title: { absolute: "Seoul Meets Mexico City: Korean-Mexican Cookbook" },
   description:
-    "The second Borderless Kitchen book — 30 recipes and 6 master sauces at the intersection of Korean and Mexican cooking. Out now in paperback and on Kindle. Explore free Korean–Mexican recipes.",
+    "Explore thirty Korean-Mexican fusion recipes and six master sauces in Seoul Meets Mexico City by Sebastian Dri. Available in paperback and on Kindle.",
   alternates: { canonical: "/seoul-meets-mexico-city" },
   openGraph: { ...({
     title: "Seoul Meets Mexico City — Borderless Kitchen Vol. II",
@@ -21,13 +24,13 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/smmc-cover-current.png",
-        width: 1200,
-        height: 630,
+        width: 602,
+        height: 785,
         alt: "Seoul Meets Mexico City — Borderless Kitchen Vol. II cover",
       },
     ],
-  }), title: "Seoul Meets Mexico City — Vol. II, Out Now on Amazon", description: "The second Borderless Kitchen book — 30 recipes and 6 master sauces at the intersection of Korean and Mexican cooking. Out now in paperback and on Kindle. Explore free Korean–Mexican recipes.", url: "/seoul-meets-mexico-city" },
-  twitter: { ...({ card: "summary_large_image", images: ["/images/smmc-cover-current.png"] }), title: "Seoul Meets Mexico City — Vol. II, Out Now on Amazon", description: "The second Borderless Kitchen book — 30 recipes and 6 master sauces at the intersection of Korean and Mexican cooking. Out now in paperback and on Kindle. Explore free Korean–Mexican recipes.", card: "summary_large_image" },
+  }), title: "Seoul Meets Mexico City: Korean-Mexican Cookbook", description: "Explore thirty Korean-Mexican fusion recipes and six master sauces in Seoul Meets Mexico City by Sebastian Dri. Available in paperback and on Kindle.", url: "/seoul-meets-mexico-city" },
+  twitter: { ...({ card: "summary_large_image", images: ["/images/smmc-cover-current.png"] }), title: "Seoul Meets Mexico City: Korean-Mexican Cookbook", description: "Explore thirty Korean-Mexican fusion recipes and six master sauces in Seoul Meets Mexico City by Sebastian Dri. Available in paperback and on Kindle.", card: "summary_large_image" },
 };
 
 const PREVIEW_RECIPES = [
@@ -89,6 +92,9 @@ const smmcBookSchema = {
   },
   publisher: { "@type": "Organization", name: "Borderless Kitchen" },
   inLanguage: "en",
+  bookFormat: "https://schema.org/EBook",
+  numberOfPages: 194,
+  datePublished: "2026-06-28",
   genre: ["Cookbook", "Fusion Cuisine", "Cross-cultural cooking"],
   description:
     "The second Borderless Kitchen volume — 30 recipes and 6 master sauces where Korean and Mexican cooking traditions meet.",
@@ -100,14 +106,18 @@ const smmcBookSchema = {
     name: "Borderless Kitchen",
     url: "https://borderlesskitchenseries.com/books",
   },
-  offers: {
-    "@type": "Offer",
-    url: SMMC_AMAZON,
-    priceCurrency: "USD",
-    price: "9.99",
-    availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: "Amazon" },
-  },
+  ...(BOOK_PRICES.smmc
+    ? {
+      offers: {
+        "@type": "Offer",
+        url: SMMC_AMAZON,
+        priceCurrency: "USD",
+        price: BOOK_PRICES.smmc.kindle,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: "Amazon" },
+      }
+      }
+    : {}),
 };
 
 export default function SeoulMeetsMexicoCityPage() {
@@ -144,6 +154,19 @@ export default function SeoulMeetsMexicoCityPage() {
               <div className="mt-8">
                 <AmazonCTA href={SMMC_AMAZON} label="Buy Seoul Meets Mexico City on Amazon →" />
                 <p className="font-body text-sm text-ink/50 mt-2">Paperback and Kindle, both available now.</p>
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 font-body text-sm text-ink">
+                  <Link href="/free/seoul-meets-mexico-city" className="underline underline-offset-4 hover:text-vermillion">
+                    Try three recipes with the free PDF sampler
+                  </Link>
+                  <PdfOfferLink
+                    href="https://facelesschannel.gumroad.com/l/dqnqe?utm_source=borderlesskitchenseries&utm_medium=referral&utm_campaign=smmc_sampler_2026&utm_content=book_digital_edition"
+                    productId="smmc-illustrated-pdf"
+                    placement="seoul-book-digital-edition"
+                    className="underline underline-offset-4 hover:text-vermillion"
+                  >
+                    See the illustrated PDF on Gumroad
+                  </PdfOfferLink>
+                </div>
               </div>
             </div>
             <Image src="/images/smmc-cover-current.png" alt="Seoul Meets Mexico City cookbook cover" width={602} height={785} sizes="(min-width: 768px) 280px, 70vw" priority className="w-full max-w-[280px] mx-auto h-auto" />
@@ -174,6 +197,8 @@ export default function SeoulMeetsMexicoCityPage() {
           </FadeRise>
         </Container>
       </section>
+
+      <BookBuyingPanel bookId="smmc" />
 
       {/* Preview recipes */}
       <section className="py-16 md:py-24 bg-paper border-b border-hairline">

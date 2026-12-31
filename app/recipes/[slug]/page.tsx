@@ -1,12 +1,20 @@
+import { BirriaBookLink } from "@/components/cta/BirriaCampaignLinks";
+import { BookBuyingPanel } from "@/components/cta/BookBuyingPanel";
+import { cookbookForCuisine, FEATURED_RECIPE_OFFERS } from "@/lib/cookbookOffers";
+import { PDF_COOKBOOKS } from "@/lib/pdfCookbooks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { allFreeRecipes } from "contentlayer/generated";
+import { allFreeRecipes, allPantryEntries, allStories } from "contentlayer/generated";
 import { Container } from "@/components/layout/Container";
 import { ProseLayout } from "@/components/editorial/ProseLayout";
 import { MDXContent } from "@/components/MDXContent";
 import { AmazonCTA } from "@/components/cta/AmazonCTA";
+import { ArticleAffiliateNotice, ShopPantry } from "@/components/cta/ShopPantry";
+import { shoppableIngredientsFor } from "@/lib/storyPantry";
+import { GuideCallout } from "@/components/cta/GuideCallout";
+import { guidesFor } from "@/lib/storyGuides";
 import { EmailCaptureCTA } from "@/components/cta/EmailCaptureCTA";
 import { EditorialImage } from "@/components/media/EditorialImage";
 import { parseRecipeIngredients, parseRecipeInstructions, parseRecipeVariants } from "@/lib/recipeSchema";
@@ -61,7 +69,6 @@ export async function generateMetadata({
   };
 }
 
-import { TMT_AMAZON } from "@/lib/amazon";
 
 export default async function RecipePage({
   params,
@@ -71,6 +78,20 @@ export default async function RecipePage({
   const { slug } = await params;
   const recipe = allFreeRecipes.find((r) => r.slug === slug);
   if (!recipe) notFound();
+  // Ingredients this recipe cooks with, unless it already links products inline.
+  const shopIngredients = recipe.body.raw.includes("tag=borderlesskitchen-20")
+    ? []
+    : shoppableIngredientsFor(recipe.body.raw, allPantryEntries);
+  // Buying guides this recipe's own text points at (2026-10-14).
+  const now = new Date();
+  const guideLinks = guidesFor(recipe.body.raw, "")
+    .map((g) => allStories.find((st) => st.slug === g && new Date(st.date) <= now))
+    .filter((g): g is (typeof allStories)[number] => Boolean(g))
+    .map((g) => ({ slug: g.slug, title: g.title }));
+  const matchedBook = cookbookForCuisine(recipe.cuisine);
+  const pdfCookbook = PDF_COOKBOOKS.find((book) => book.id === recipe.bookSlug);
+
+  const CookbookLink = recipe.slug === "birria-ramen" ? BirriaBookLink : Link;
 
   const recipeSchema = {
     "@context": "https://schema.org",
@@ -198,20 +219,34 @@ export default async function RecipePage({
       {/* Body */}
       <article className="py-16 md:py-24">
         <Container>
+          <ArticleAffiliateNotice body={recipe.body.raw} />
           <ProseLayout>
             <MDXContent code={recipe.body.code} />
           </ProseLayout>
 
-          {/* Book CTA */}
-          <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
-            <p className="font-display italic text-display-3 text-ink/60 mb-6 leading-tight">
-              30 recipes and 6 master sauces in the book.
-            </p>
-            <AmazonCTA href={TMT_AMAZON} label="Get Tokyo Meets Tuscany on Amazon" />
-            <p className="font-ui text-eyebrow uppercase text-ink/40 mt-2">
-              Paperback · Kindle
-            </p>
-          </div>
+          <ShopPantry ingredients={shopIngredients} />
+
+          <GuideCallout guides={guideLinks} />
+
+          {pdfCookbook ? (
+            <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
+              <p className="font-display italic text-display-3 text-ink/70 mb-6 leading-tight">{pdfCookbook.title}</p>
+              <CookbookLink
+                href={`/books/${pdfCookbook.id}`}
+                className="font-body text-base text-ink underline underline-offset-4 hover:text-vermillion"
+              >
+                View the PDF cookbook and free preview
+              </CookbookLink>
+            </div>
+          ) : FEATURED_RECIPE_OFFERS.has(recipe.slug) ? <div className="mt-12"><BookBuyingPanel bookId={matchedBook.id} recipeContext /></div> : (
+            <div className="max-w-prose mx-auto mt-16 pt-10 border-t border-hairline">
+              <p className="font-display italic text-display-3 text-ink/70 mb-6 leading-tight">Explore {matchedBook.cuisine} cooking in {matchedBook.title}.</p>
+              <AmazonCTA href={matchedBook.amazon} label={`View ${matchedBook.title} on Amazon`} placement="recipe-footer" />
+              <p className="font-body text-sm text-ink/65 mt-3">Thirty recipes and six master sauces. Paperback and Kindle editions.</p>
+            </div>
+          )}
+
+          <p className="max-w-prose mx-auto mt-8 font-body text-base text-ink/70">Looking for a cookbook? <Link className="underline underline-offset-4 hover:text-vermillion" href="/books/compare">Compare the cuisines, formats and free previews.</Link></p>
 
           {/* Related recipes */}
           {recipe.relatedSlugs && recipe.relatedSlugs.length > 0 && (

@@ -1,3 +1,4 @@
+import { CookbookGuideLinks } from "@/components/editorial/CookbookGuideLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -105,6 +106,30 @@ export default async function CuisineHubPage({
               ← All recipes
             </Link>
           </nav>
+          {hub.slug === "korean-italian" && (
+            <p className="mb-8 max-w-prose font-body text-base text-ink/70">
+              Choosing a Korean paste or pickle for pasta?{" "}
+              <Link
+                href="/journal/korean-pasta-recipes-gochujang-kimchi-and-doenjang"
+                className="underline underline-offset-4 hover:text-vermillion"
+              >
+                Compare gochujang, doenjang and kimchi
+              </Link>{" "}
+              and see which recipes they suit.
+            </p>
+          )}
+          {hub.slug === "japanese-italian" && (
+            <p className="mb-8 max-w-prose font-body text-base text-ink/70">
+              Shopping for miso or dashi ingredients?{" "}
+              <Link
+                href="/journal/japanese-pantry-essentials-for-italian-home-cooks"
+                className="underline underline-offset-4 hover:text-vermillion"
+              >
+                See the Japanese pantry guide for Italian home cooks
+              </Link>
+              . The guide includes affiliate links.
+            </p>
+          )}
           <FadeRise>
             <ul className="divide-y divide-hairline">
               {recipes.map((recipe) => (
@@ -135,6 +160,8 @@ export default async function CuisineHubPage({
           </div>
         </Container>
       </section>
+
+      <CookbookGuideLinks cuisines={hub.slug.split("-")} />
 
       <EmailCaptureCTA
         heading={hub.slug === "korean-italian" ? "Explore another Korean fusion kitchen." : "Get the Flavor Pairing Matrix free."}
