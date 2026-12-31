@@ -34,11 +34,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const story = allStories.find((s) => s.slug === slug);
   if (!story) return {};
+  const shareImage = story.ogCard ? `/og/journal/${story.slug}` : story.heroImageSrc;
   return {
     title: fitTitle(snippetTitle(story.title, story.metaTitle)),
     description: fitDescription(story.metaDescription ?? story.dek),
     alternates: { canonical: `/journal/${story.slug}` },
-    twitter: { card: "summary_large_image", title: story.title, description: fitDescription(story.metaDescription ?? story.dek), images: story.heroImageSrc ? [story.heroImageSrc] : [] },
+    twitter: { card: "summary_large_image", title: story.title, description: fitDescription(story.metaDescription ?? story.dek), images: shareImage ? [shareImage] : [] },
     openGraph: {
       title: story.title,
       description: fitDescription(story.metaDescription ?? story.dek),
@@ -46,7 +47,7 @@ export async function generateMetadata({
       url: `/journal/${story.slug}`,
       publishedTime: story.date,
       modifiedTime: storyModifiedAt(story),
-      images: story.heroImageSrc ? [{ url: story.heroImageSrc }] : [],
+      images: shareImage ? [{ url: shareImage, width: 1200, height: 630, alt: story.title }] : [],
     },
   };
 }
