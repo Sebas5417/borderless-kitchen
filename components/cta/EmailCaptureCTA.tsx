@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
 type Props = {
   heading?: string;
@@ -6,6 +7,11 @@ type Props = {
   cta?: string;
   href?: string;
   eyebrow?: string;
+  /**
+   * Show the email form right here instead of linking to /free. Readers who
+   * finish an article are the most likely to sign up; an extra click loses many.
+   */
+  inlineForm?: boolean;
 };
 
 export function EmailCaptureCTA({
@@ -14,6 +20,7 @@ export function EmailCaptureCTA({
   cta = "Get it free →",
   href = "/free",
   eyebrow = "Free download",
+  inlineForm = false,
 }: Props) {
   return (
     <section className="bg-ink text-paper py-16 md:py-20">
@@ -31,12 +38,28 @@ export function EmailCaptureCTA({
             </p>
           </div>
           <div className="md:col-span-5 md:text-right">
-            <Link
-              href={href}
-              className="inline-flex items-center font-ui text-eyebrow uppercase text-paper border-b border-paper/40 pb-1 hover:text-vermillion hover:border-vermillion transition-colors duration-300"
-            >
-              {cta}
-            </Link>
+            {inlineForm ? (
+              <div className="md:ml-auto md:max-w-md text-left">
+                <NewsletterForm
+                  variant="inverted"
+                  label="Send it to"
+                  buttonLabel="Get it free"
+                />
+                <Link
+                  href={href}
+                  className="mt-4 inline-block font-ui text-xs text-paper/50 underline underline-offset-4 hover:text-vermillion"
+                >
+                  Or browse the free recipes first
+                </Link>
+              </div>
+            ) : (
+              <Link
+                href={href}
+                className="inline-flex items-center font-ui text-eyebrow uppercase text-paper border-b border-paper/40 pb-1 hover:text-vermillion hover:border-vermillion transition-colors duration-300"
+              >
+                {cta}
+              </Link>
+            )}
           </div>
         </div>
       </div>
