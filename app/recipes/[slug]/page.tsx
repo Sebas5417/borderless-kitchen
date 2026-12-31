@@ -279,6 +279,7 @@ export default async function RecipePage({
         heading="Get the Flavor Pairing Matrix free."
         body="The Italian × Japanese ingredient chart behind every recipe in the book. Printable, one page."
         cta="Get the free chart →"
+        inlineForm
       />
     </>
   );

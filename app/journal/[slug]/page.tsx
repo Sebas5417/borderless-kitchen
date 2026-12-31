@@ -307,7 +307,7 @@ export default async function JournalEntryPage({
           cta="Browse free recipes →"
         />
       ) : (
-        <EmailCaptureCTA />
+        <EmailCaptureCTA inlineForm />
       )}
     </>
   );
